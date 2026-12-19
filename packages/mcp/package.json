@@ -1,6 +1,6 @@
 {
   "name": "@reaatech/agent-runbook-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "MCP server for agent-runbook-generator — Model Context Protocol tool registry",
   "license": "MIT",
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",
