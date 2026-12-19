@@ -1,6 +1,6 @@
 {
   "name": "@reaatech/agent-runbook-failure-modes",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Failure mode analysis for agent-runbook-generator",
   "license": "MIT",
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",

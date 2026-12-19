@@ -1,6 +1,6 @@
 {
   "name": "@reaatech/agent-runbook-runbook",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Runbook assembly, formatting, and orchestration pipeline for agent-runbook-generator",
   "license": "MIT",
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",
