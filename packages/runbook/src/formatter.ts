@@ -3,6 +3,7 @@
  */
 
 import type { Runbook, RunbookSection } from '@reaatech/agent-runbook';
+import { parseMarkdownHeading, toMarkdownAnchor } from './markdown.js';
 
 export type OutputFormat = 'markdown' | 'html' | 'pdf' | 'json';
 
@@ -34,17 +35,11 @@ function generateMarkdownTOC(runbook: Runbook): string {
   let toc = '## Table of Contents\n\n';
 
   runbook.sections.forEach((section) => {
-    const anchor = section.title
-      .toLowerCase()
-      .replace(/\s+/g, '-')
-      .replace(/[^a-z0-9-]/g, '');
+    const anchor = toMarkdownAnchor(section.title);
     toc += `${section.order}. [${section.title}](#${anchor})\n`;
 
     section.subsections.forEach((sub, idx) => {
-      const subAnchor = sub.title
-        .toLowerCase()
-        .replace(/\s+/g, '-')
-        .replace(/[^a-z0-9-]/g, '');
+      const subAnchor = toMarkdownAnchor(sub.title);
       toc += `   ${idx + 1}. [${sub.title}](#${subAnchor})\n`;
     });
   });
@@ -67,10 +62,14 @@ function formatSectionAsMarkdown(section: RunbookSection): string {
 
 function normalizeEmbeddedHeadings(content: string, minimumLevel: number): string {
   return content
-    .replace(/^(#{1,6})\s+(.+)$/gm, (_match, hashes: string, title: string) => {
-      const adjustedLevel = Math.min(6, Math.max(minimumLevel + 1, hashes.length + 1));
-      return `${'#'.repeat(adjustedLevel)} ${title}`;
+    .split('\n')
+    .map((line) => {
+      const heading = parseMarkdownHeading(line);
+      if (!heading) return line;
+      const adjustedLevel = Math.min(6, Math.max(minimumLevel + 1, heading.level + 1));
+      return `${'#'.repeat(adjustedLevel)} ${heading.title}`;
     })
+    .join('\n')
     .trim();
 }
 

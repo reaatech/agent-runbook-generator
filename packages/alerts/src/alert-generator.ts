@@ -397,7 +397,7 @@ function formatCloudWatchAlerts(alerts: AlertDefinition[]): string {
   const alarms = alerts.map((alert) => ({
     AlarmName: alert.name,
     AlarmDescription: alert.annotations.description,
-    MetricName: alert.name.replace(/_/g, '_'),
+    MetricName: alert.name,
     Namespace: 'ServiceMetrics',
     Statistic: 'Average',
     Period: 300,

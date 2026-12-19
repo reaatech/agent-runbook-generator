@@ -60,6 +60,20 @@ describe('Runbook Formatter', () => {
       expect(result).toContain('[Alerts]');
       expect(result).toContain('[Failure Modes]');
     });
+
+    it('normalizes embedded headings below their containing section', () => {
+      const runbook = makeRunbook([makeSection('Overview', '# Embedded\n#### Deep heading', 1)]);
+
+      const result = formatAsMarkdown(runbook);
+      expect(result).toContain('### Embedded');
+      expect(result).toContain('##### Deep heading');
+    });
+
+    it('handles long malformed embedded headings', () => {
+      const content = `#${' '.repeat(50_000)}Embedded`;
+      const result = formatAsMarkdown(makeRunbook([makeSection('Overview', content, 1)]));
+      expect(result).toContain('### Embedded');
+    });
   });
 
   describe('formatAsHTML', () => {

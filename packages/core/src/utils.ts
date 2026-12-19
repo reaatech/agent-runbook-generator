@@ -232,44 +232,51 @@ export function redactSecrets(text: string): string {
 export function parseDuration(duration: string): number {
   if (!duration || typeof duration !== 'string') return 0;
 
-  const pattern = /(\d+)(ms|s|m|h|d)/g;
   let total = 0;
-  let match: RegExpExecArray | null;
+  let cursor = 0;
   let hasMatch = false;
+  let onlyDigits = true;
 
-  // biome-ignore lint/suspicious/noAssignInExpressions: suppressed for existing code
-  while ((match = pattern.exec(duration)) !== null) {
-    hasMatch = true;
-    // biome-ignore lint/style/noNonNullAssertion: suppressed for existing code
-    const value = Number.parseInt(match[1]!, 10);
-    const unit = match[2];
+  while (cursor < duration.length) {
+    const char = duration[cursor];
+    if (char < '0' || char > '9') {
+      onlyDigits = false;
+      cursor++;
+      continue;
+    }
 
-    switch (unit) {
-      case 'ms':
-        total += value / 1000;
-        break;
-      case 's':
-        total += value;
-        break;
-      case 'm':
-        total += value * 60;
-        break;
-      case 'h':
-        total += value * 3600;
-        break;
-      case 'd':
-        total += value * 86400;
-        break;
+    const numberStart = cursor;
+    while (cursor < duration.length && duration[cursor] >= '0' && duration[cursor] <= '9') {
+      cursor++;
+    }
+
+    const value = Number.parseInt(duration.slice(numberStart, cursor), 10);
+    const unit = duration[cursor];
+    let multiplier = 0;
+    let unitLength = 1;
+
+    if (unit === 'm' && duration[cursor + 1] === 's') {
+      multiplier = 0.001;
+      unitLength = 2;
+    } else if (unit === 's') {
+      multiplier = 1;
+    } else if (unit === 'm') {
+      multiplier = 60;
+    } else if (unit === 'h') {
+      multiplier = 3600;
+    } else if (unit === 'd') {
+      multiplier = 86400;
+    }
+
+    if (multiplier > 0) {
+      total += value * multiplier;
+      hasMatch = true;
+      onlyDigits = false;
+      cursor += unitLength;
     }
   }
 
-  if (!hasMatch) {
-    const simpleMatch = duration.match(/^(\d+)$/);
-    // biome-ignore lint/style/noNonNullAssertion: suppressed for existing code
-    if (simpleMatch) return Number.parseInt(simpleMatch[1]!, 10);
-  }
-
-  return total;
+  return hasMatch ? total : onlyDigits ? Number.parseInt(duration, 10) : 0;
 }
 
 /**

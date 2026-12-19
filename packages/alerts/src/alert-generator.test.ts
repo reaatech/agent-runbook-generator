@@ -107,5 +107,6 @@ describe('formatAlertsForPlatform', () => {
     expect(parsed.Alarm).toBeDefined();
     expect(parsed.Alarm.length).toBe(alerts.length);
     expect(parsed.Alarm[0].AlarmName).toBeDefined();
+    expect(parsed.Alarm[0].MetricName).toBe(alerts[0]?.name);
   });
 });
