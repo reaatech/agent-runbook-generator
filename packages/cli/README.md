@@ -72,15 +72,15 @@ Starts the MCP server for integration with AI coding agents.
 ## Programmatic API
 
 ```typescript
-import { generateRunbook } from "@reaatech/agent-runbook-cli";
+import { generateRunbook } from '@reaatech/agent-runbook-cli';
 
 const runbook = await generateRunbook({
-  path: "/path/to/repo",
-  output: "runbook.md",
-  format: "markdown",
-  provider: "claude",
-  model: "claude-opus-4-5-20260506",
-  sections: ["alerts", "dashboards", "failure-modes", "rollback", "incident-response"],
+  path: '/path/to/repo',
+  output: 'runbook.md',
+  format: 'markdown',
+  provider: 'claude',
+  model: 'claude-opus-4-5-20260506',
+  sections: ['alerts', 'dashboards', 'failure-modes', 'rollback', 'incident-response'],
 });
 ```
 

@@ -28,13 +28,13 @@ resource "azurerm_log_analytics_workspace" "main" {
 
 # Container Apps Environment
 resource "azurerm_container_apps_environment" "main" {
-  name                         = "${var.app_name}-env"
-  location                     = var.location
-  resource_group_name          = var.create_resource_group ? azurerm_resource_group.main[0].name : var.existing_resource_group_name
-  log_analytics_workspace_id   = azurerm_log_analytics_workspace.main.id
-  infrastructure_subnet_id     = var.subnet_id
+  name                           = "${var.app_name}-env"
+  location                       = var.location
+  resource_group_name            = var.create_resource_group ? azurerm_resource_group.main[0].name : var.existing_resource_group_name
+  log_analytics_workspace_id     = azurerm_log_analytics_workspace.main.id
+  infrastructure_subnet_id       = var.subnet_id
   internal_load_balancer_enabled = false
-  tags                         = var.tags
+  tags                           = var.tags
 }
 
 # Container App
@@ -81,8 +81,8 @@ resource "azurerm_container_app" "main" {
   ingress {
     allow_insecure_connections = false
     external_enabled           = true
-    target_port               = 8080
-    transport                 = "auto"
+    target_port                = 8080
+    transport                  = "auto"
 
     traffic_weight {
       percentage      = 100
@@ -95,10 +95,10 @@ resource "azurerm_container_app" "main" {
 resource "azurerm_container_app_secret" "main" {
   for_each = var.secrets
 
-  name                     = each.key
-  container_app_id         = azurerm_container_app.main.id
-  secret_name_reference    = each.key
-  key_vault_secret_id      = each.value.key_vault_secret_id
+  name                  = each.key
+  container_app_id      = azurerm_container_app.main.id
+  secret_name_reference = each.key
+  key_vault_secret_id   = each.value.key_vault_secret_id
 }
 
 # Application Insights

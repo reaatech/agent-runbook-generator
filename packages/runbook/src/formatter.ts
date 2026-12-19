@@ -86,7 +86,7 @@ export function formatAsHTML(runbook: Runbook): string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${runbook.title}</title>
+  <title>${escapeHtml(runbook.title)}</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
@@ -191,27 +191,22 @@ function markdownToHtml(md: string): string {
     return placeholder;
   });
 
-  // Headers (escape content)
-  html = html.replace(
-    /^### (.*$)/gm,
-    (_match, content: string) => `<h3>${escapeHtml(content)}</h3>`,
-  );
-  html = html.replace(
-    /^## (.*$)/gm,
-    (_match, content: string) => `<h2>${escapeHtml(content)}</h2>`,
-  );
-  html = html.replace(/^# (.*$)/gm, (_match, content: string) => `<h1>${escapeHtml(content)}</h1>`);
+  // Escape all remaining Markdown before introducing trusted HTML tags.
+  html = escapeHtml(html);
+
+  // Headers
+  html = html.replace(/^### (.*$)/gm, '<h3>$1</h3>');
+  html = html.replace(/^## (.*$)/gm, '<h2>$1</h2>');
+  html = html.replace(/^# (.*$)/gm, '<h1>$1</h1>');
 
   // Bold
   html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
 
-  // Links (escape href to prevent javascript: URLs)
+  // Links (only HTTP(S), absolute paths, and fragment targets are emitted)
   html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, text: string, href: string) => {
     const safeHref =
-      href.startsWith('http') || href.startsWith('#') || href.startsWith('/')
-        ? escapeHtml(href)
-        : '#';
-    return `<a href="${safeHref}">${escapeHtml(text)}</a>`;
+      /^https?:\/\//i.test(href) || href.startsWith('#') || href.startsWith('/') ? href : '#';
+    return `<a href="${safeHref}">${text}</a>`;
   });
 
   // Lists
@@ -227,7 +222,7 @@ function markdownToHtml(md: string): string {
       cells[0]?.toLowerCase().includes('alert') || cells[0]?.toLowerCase().includes('panel')
         ? 'th'
         : 'td';
-    return `<tr>${cells.map((c: string) => `<${cellTag}>${escapeHtml(c)}</${cellTag}>`).join('')}</tr>`;
+    return `<tr>${cells.map((c: string) => `<${cellTag}>${c}</${cellTag}>`).join('')}</tr>`;
   });
 
   // Paragraphs

@@ -12,15 +12,16 @@ ECS, Cloud Run, and other deployment platforms.
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `runbook.generate.rollback` | `{ deployment_config, failure_scenarios? }` | `{ procedures, scripts, verification_steps }` | 30 RPM |
+| Tool                        | Input Schema                                | Output                                        | Rate Limit |
+| --------------------------- | ------------------------------------------- | --------------------------------------------- | ---------- |
+| `runbook.generate.rollback` | `{ deployment_config, failure_scenarios? }` | `{ procedures, scripts, verification_steps }` | 30 RPM     |
 
 ## Usage Examples
 
 ### Example 1: Analyze rollback capabilities
 
 **Tool call:**
+
 ```json
 {
   "analysis_context": {
@@ -32,14 +33,11 @@ ECS, Cloud Run, and other deployment platforms.
 ```
 
 **Expected response:**
+
 ```json
 {
   "deployment_type": "kubernetes",
-  "rollback_capabilities": [
-    "kubectl rollout undo",
-    "Helm rollback",
-    "GitOps revert"
-  ],
+  "rollback_capabilities": ["kubectl rollout undo", "Helm rollback", "GitOps revert"],
   "current_config": {
     "replicas": 3,
     "strategy": "RollingUpdate",
@@ -52,6 +50,7 @@ ECS, Cloud Run, and other deployment platforms.
 ### Example 2: Generate rollback procedures
 
 **Tool call:**
+
 ```json
 {
   "deployment_config": {
@@ -65,6 +64,7 @@ ECS, Cloud Run, and other deployment platforms.
 ```
 
 **Expected response:**
+
 ```json
 {
   "procedures": [
@@ -120,11 +120,11 @@ ECS, Cloud Run, and other deployment platforms.
 
 ### Known failure modes
 
-| Error | Cause | Recovery |
-|-------|-------|----------|
-| `UNSUPPORTED_PLATFORM` | Unknown deployment platform | Generate generic rollback procedure |
-| `NO_PREVIOUS_VERSION` | No previous deployment to rollback to | Suggest forward fix instead |
-| `INCOMPLETE_CONFIG` | Missing deployment configuration | Use defaults, flag for review |
+| Error                  | Cause                                 | Recovery                            |
+| ---------------------- | ------------------------------------- | ----------------------------------- |
+| `UNSUPPORTED_PLATFORM` | Unknown deployment platform           | Generate generic rollback procedure |
+| `NO_PREVIOUS_VERSION`  | No previous deployment to rollback to | Suggest forward fix instead         |
+| `INCOMPLETE_CONFIG`    | Missing deployment configuration      | Use defaults, flag for review       |
 
 ### Recovery strategies
 
@@ -153,18 +153,18 @@ ECS, Cloud Run, and other deployment platforms.
 
 ## Performance Characteristics
 
-| Metric | Target | Measurement |
-|--------|--------|-------------|
-| Analysis latency | < 5s | Per deployment config |
-| Procedure generation | < 10s | For complete procedure set |
+| Metric               | Target | Measurement                |
+| -------------------- | ------ | -------------------------- |
+| Analysis latency     | < 5s   | Per deployment config      |
+| Procedure generation | < 10s  | For complete procedure set |
 
 ## Configuration
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `DEFAULT_NAMESPACE` | `default` | Kubernetes namespace for commands |
-| `ROLLBACK_TIMEOUT_S` | `300` | Timeout for rollback operations |
-| `VERIFICATION_INTERVAL_S` | `10` | Interval between verification checks |
+| Variable                  | Default   | Description                          |
+| ------------------------- | --------- | ------------------------------------ |
+| `DEFAULT_NAMESPACE`       | `default` | Kubernetes namespace for commands    |
+| `ROLLBACK_TIMEOUT_S`      | `300`     | Timeout for rollback operations      |
+| `VERIFICATION_INTERVAL_S` | `10`      | Interval between verification checks |
 
 ## Testing
 
@@ -200,3 +200,4 @@ describe('runbook.generate.rollback', () => {
     expect(result.procedures[0].post_rollback_verification.length).toBeGreaterThan(0);
   });
 });
+```

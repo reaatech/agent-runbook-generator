@@ -26,3 +26,13 @@ variable "otel_endpoint" {
   type        = string
   default     = ""
 }
+
+variable "log_kms_key_arn" {
+  description = "KMS key ARN for CloudWatch log encryption"
+  type        = string
+}
+
+variable "certificate_arn" {
+  description = "ACM certificate ARN for the HTTPS load balancer listener"
+  type        = string
+}

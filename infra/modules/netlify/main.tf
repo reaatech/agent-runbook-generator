@@ -8,10 +8,10 @@ terraform {
 }
 
 resource "netlify_site" "main" {
-  name           = var.site_name
-  account_slug   = var.account_slug
-  account_name   = var.account_name
-  force_destroy  = var.force_destroy
+  name          = var.site_name
+  account_slug  = var.account_slug
+  account_name  = var.account_name
+  force_destroy = var.force_destroy
 }
 
 resource "netlify_build_hook" "main" {

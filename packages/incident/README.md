@@ -25,42 +25,46 @@ pnpm add @reaatech/agent-runbook-incident
 ## Quick Start
 
 ```typescript
-import { generateIncidentWorkflows, generateEscalationPolicy, getTemplatesByCategory } from "@reaatech/agent-runbook-incident";
+import {
+  generateIncidentWorkflows,
+  generateEscalationPolicy,
+  getTemplatesByCategory,
+} from '@reaatech/agent-runbook-incident';
 
 const workflows = generateIncidentWorkflows(analysisContext, {
-  serviceName: "my-api",
-  teamName: "platform-engineering",
-  escalationContacts: ["oncall@example.com", "manager@example.com"],
+  serviceName: 'my-api',
+  teamName: 'platform-engineering',
+  escalationContacts: ['oncall@example.com', 'manager@example.com'],
 });
 
 const policy = generateEscalationPolicy({
-  serviceName: "my-api",
-  teamName: "platform-engineering",
+  serviceName: 'my-api',
+  teamName: 'platform-engineering',
 });
 
-const templates = getTemplatesByCategory("incident-notification");
+const templates = getTemplatesByCategory('incident-notification');
 ```
 
 ## API Reference
 
 ### Workflow Generator
 
-| Function | Signature |
-|----------|-----------|
+| Function                    | Signature                                                                  |
+| --------------------------- | -------------------------------------------------------------------------- |
 | `generateIncidentWorkflows` | `(context: AnalysisContext, config: WorkflowConfig) => IncidentWorkflow[]` |
-| `generateEscalationPolicy` | `(config: WorkflowConfig) => EscalationPolicy` |
-| `generateStandardWorkflow` | `(context: AnalysisContext, config: WorkflowConfig) => IncidentWorkflow` |
+| `generateEscalationPolicy`  | `(config: WorkflowConfig) => EscalationPolicy`                             |
+| `generateStandardWorkflow`  | `(context: AnalysisContext, config: WorkflowConfig) => IncidentWorkflow`   |
 
 **`WorkflowConfig`**: `{ serviceName: string; teamName: string; severityLevels?: string[]; escalationContacts?: string[] }`
 
 ### Communication Templates
 
-| Function | Signature |
-|----------|-----------|
-| `getTemplatesByCategory` | `(categoryId: string) => CommunicationTemplate[]` |
-| `getTemplateByName` | `(name: string) => CommunicationTemplate \| undefined` |
-| `applyTemplateVariables` | `(template: CommunicationTemplate, variables: Record<string, string>) => CommunicationTemplate` |
-| `createTemplate` | `(name: string, type: CommunicationTemplate['type'], subject: string, body: string) => CommunicationTemplate` |
+| Function                 | Signature                                                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `getTemplatesByCategory` | `(categoryId: string) => CommunicationTemplate[]`                                                             |
+| `getTemplateByName`      | `(name: string) => CommunicationTemplate \| undefined`                                                        |
+| `applyTemplateVariables` | `(template: CommunicationTemplate, variables: Record<string, string>) => CommunicationTemplate`               |
+| `createTemplate`         | `(name: string, type: CommunicationTemplate['type'], subject: string, body: string) => CommunicationTemplate` |
 
 Template categories: `incident-notification`, `status-updates`, `resolution`, `postmortem`, `handoff`.
 

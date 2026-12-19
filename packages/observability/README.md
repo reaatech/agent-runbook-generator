@@ -34,67 +34,71 @@ import {
   startGenerationSpan,
   endSpanSuccess,
   recordGeneration,
-} from "@reaatech/agent-runbook-observability";
+} from '@reaatech/agent-runbook-observability';
 
-await initLogger({ level: "info", service: "agent-runbook-generator" });
-initTracing({ serviceName: "agent-runbook-generator", otlpEndpoint: "http://localhost:4318", enabled: true });
-initMetrics({ serviceName: "agent-runbook-generator", enabled: true });
+await initLogger({ level: 'info', service: 'agent-runbook-generator' });
+initTracing({
+  serviceName: 'agent-runbook-generator',
+  otlpEndpoint: 'http://localhost:4318',
+  enabled: true,
+});
+initMetrics({ serviceName: 'agent-runbook-generator', enabled: true });
 
-const span = startGenerationSpan("runner", "/path/to/repo");
+const span = startGenerationSpan('runner', '/path/to/repo');
 // ... generate runbook ...
 endSpanSuccess(span);
-recordGeneration("success");
+recordGeneration('success');
 ```
 
 ## API Reference
 
 ### Logger
 
-| Function | Signature |
-|----------|-----------|
-| `initLogger` | `(config: LoggerConfig) => Promise<void>` |
-| `getLogger` | `() => Logger` |
-| `getCurrentRunId` | `() => string \| null` |
-| `setRunId` | `(runId: string) => void` |
-| `createChildLogger` | `(context: Record<string, unknown>) => Logger` |
-| `redactSensitiveData` | `(data: Record<string, unknown>) => Record<string, unknown>` |
-| `info` | `(message: string, meta?: Record<string, unknown>) => void` |
-| `warn` | `(message: string, meta?: Record<string, unknown>) => void` |
-| `error` | `(message: string, meta?: Record<string, unknown> \| Error) => void` |
-| `debug` | `(message: string, meta?: Record<string, unknown>) => void` |
+| Function              | Signature                                                            |
+| --------------------- | -------------------------------------------------------------------- |
+| `initLogger`          | `(config: LoggerConfig) => Promise<void>`                            |
+| `getLogger`           | `() => Logger`                                                       |
+| `getCurrentRunId`     | `() => string \| null`                                               |
+| `setRunId`            | `(runId: string) => void`                                            |
+| `createChildLogger`   | `(context: Record<string, unknown>) => Logger`                       |
+| `redactSensitiveData` | `(data: Record<string, unknown>) => Record<string, unknown>`         |
+| `info`                | `(message: string, meta?: Record<string, unknown>) => void`          |
+| `warn`                | `(message: string, meta?: Record<string, unknown>) => void`          |
+| `error`               | `(message: string, meta?: Record<string, unknown> \| Error) => void` |
+| `debug`               | `(message: string, meta?: Record<string, unknown>) => void`          |
 
 **`LoggerConfig`**: `{ level: string; service: string; runId?: string; stderr?: boolean }`
 
 ### Tracing
 
-| Function | Signature |
-|----------|-----------|
-| `initTracing` | `(config: TracingConfig) => void` |
-| `getTracer` | `() => Tracer` |
-| `startGenerationSpan` | `(serviceName: string, repoPath: string) => Span` |
-| `startAnalysisSpan` | `(language: string, fileCount: number, configFiles: string[]) => Span` |
+| Function                | Signature                                                                          |
+| ----------------------- | ---------------------------------------------------------------------------------- |
+| `initTracing`           | `(config: TracingConfig) => void`                                                  |
+| `getTracer`             | `() => Tracer`                                                                     |
+| `startGenerationSpan`   | `(serviceName: string, repoPath: string) => Span`                                  |
+| `startAnalysisSpan`     | `(language: string, fileCount: number, configFiles: string[]) => Span`             |
 | `startCodeAnalysisSpan` | `(entryPoints: string[], endpoints: string[], externalServices: string[]) => Span` |
-| `startAgentSpan` | `(provider: string, model: string, tokens: number) => Span` |
-| `startSectionSpan` | `(sectionType: string) => Span` |
-| `startValidationSpan` | `(completenessScore: number, accuracyScore: number) => Span` |
-| `endSpanSuccess` | `(span: Span) => void` |
-| `endSpanError` | `(span: Span, error: Error) => void` |
-| `shutdownTracing` | `() => Promise<void>` |
+| `startAgentSpan`        | `(provider: string, model: string, tokens: number) => Span`                        |
+| `startSectionSpan`      | `(sectionType: string) => Span`                                                    |
+| `startValidationSpan`   | `(completenessScore: number, accuracyScore: number) => Span`                       |
+| `endSpanSuccess`        | `(span: Span) => void`                                                             |
+| `endSpanError`          | `(span: Span, error: Error) => void`                                               |
+| `shutdownTracing`       | `() => Promise<void>`                                                              |
 
 **`TracingConfig`**: `{ serviceName: string; otlpEndpoint?: string; enabled: boolean }`
 
 ### Metrics
 
-| Function | Signature |
-|----------|-----------|
-| `initMetrics` | `(config: MetricsConfig) => void` |
-| `recordGeneration` | `(status: 'success' \| 'failure' \| 'warning') => void` |
-| `recordSectionGenerated` | `(sectionType: string) => void` |
-| `recordAgentCall` | `(provider: string, status: 'success' \| 'failure') => void` |
-| `recordAnalysisDuration` | `(component: string, durationMs: number) => void` |
-| `recordAgentCost` | `(provider: string, cost: number) => void` |
-| `recordCompleteness` | `(service: string, score: number) => void` |
-| `shutdownMetrics` | `() => Promise<void>` |
+| Function                 | Signature                                                    |
+| ------------------------ | ------------------------------------------------------------ |
+| `initMetrics`            | `(config: MetricsConfig) => void`                            |
+| `recordGeneration`       | `(status: 'success' \| 'failure' \| 'warning') => void`      |
+| `recordSectionGenerated` | `(sectionType: string) => void`                              |
+| `recordAgentCall`        | `(provider: string, status: 'success' \| 'failure') => void` |
+| `recordAnalysisDuration` | `(component: string, durationMs: number) => void`            |
+| `recordAgentCost`        | `(provider: string, cost: number) => void`                   |
+| `recordCompleteness`     | `(service: string, score: number) => void`                   |
+| `shutdownMetrics`        | `() => Promise<void>`                                        |
 
 **`MetricsConfig`**: `{ serviceName: string; otlpEndpoint?: string; enabled: boolean }`
 

@@ -51,27 +51,64 @@ export function readJsonFile<T>(filePath: string): T | undefined {
   }
 }
 
+export interface ListFilesOptions {
+  maxFiles?: number;
+  maxDepth?: number;
+  excludeDirectories?: string[];
+}
+
+const DEFAULT_EXCLUDED_DIRECTORIES = [
+  '.git',
+  'node_modules',
+  'dist',
+  'build',
+  'coverage',
+  '.next',
+  '.nuxt',
+  '.output',
+  'vendor',
+  '.terraform',
+];
+
 /**
- * List files in a directory
+ * List files in a directory without following symbolic links.
  */
-export function listFiles(dirPath: string, recursive = false): string[] {
-  try {
-    const entries = fs.readdirSync(dirPath, { withFileTypes: true });
-    const files: string[] = [];
+export function listFiles(
+  dirPath: string,
+  recursive = false,
+  options: ListFilesOptions = {},
+): string[] {
+  const maxFiles = Math.max(0, options.maxFiles ?? 10_000);
+  const maxDepth = Math.max(0, options.maxDepth ?? 20);
+  const excludedDirectories = new Set([
+    ...DEFAULT_EXCLUDED_DIRECTORIES,
+    ...(options.excludeDirectories ?? []),
+  ]);
+  const files: string[] = [];
+
+  const visit = (currentPath: string, depth: number): void => {
+    if (files.length >= maxFiles || depth > maxDepth) return;
+
+    let entries: fs.Dirent[];
+    try {
+      entries = fs.readdirSync(currentPath, { withFileTypes: true });
+    } catch {
+      return;
+    }
 
     for (const entry of entries) {
-      const fullPath = path.join(dirPath, entry.name);
-      if (entry.isDirectory() && recursive) {
-        files.push(...listFiles(fullPath, recursive));
+      if (files.length >= maxFiles) return;
+      const fullPath = path.join(currentPath, entry.name);
+      if (entry.isDirectory() && recursive && !excludedDirectories.has(entry.name)) {
+        visit(fullPath, depth + 1);
       } else if (entry.isFile()) {
         files.push(fullPath);
       }
     }
+  };
 
-    return files;
-  } catch {
-    return [];
-  }
+  visit(dirPath, 0);
+  return files;
 }
 
 /**

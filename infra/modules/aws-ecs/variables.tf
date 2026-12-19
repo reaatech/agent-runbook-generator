@@ -149,6 +149,16 @@ variable "log_retention_days" {
   default     = 30
 }
 
+variable "log_kms_key_arn" {
+  description = "KMS key ARN for CloudWatch log encryption"
+  type        = string
+}
+
+variable "certificate_arn" {
+  description = "ACM certificate ARN for the HTTPS load balancer listener"
+  type        = string
+}
+
 variable "ecs_execution_role_arn" {
   description = "ARN of the ECS execution role"
   type        = string

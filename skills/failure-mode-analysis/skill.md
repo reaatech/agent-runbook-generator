@@ -12,15 +12,16 @@ mitigation steps, and escalation procedures for each identified failure mode.
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `runbook.analyze.failure_modes` | `{ analysis_context, depth?: 'shallow' \| 'deep' }` | `{ failure_modes, single_points_of_failure, risk_score }` | 30 RPM |
+| Tool                            | Input Schema                                        | Output                                                    | Rate Limit |
+| ------------------------------- | --------------------------------------------------- | --------------------------------------------------------- | ---------- |
+| `runbook.analyze.failure_modes` | `{ analysis_context, depth?: 'shallow' \| 'deep' }` | `{ failure_modes, single_points_of_failure, risk_score }` | 30 RPM     |
 
 ## Usage Examples
 
 ### Example 1: Identify failure modes
 
 **Tool call:**
+
 ```json
 {
   "analysis_context": {
@@ -34,6 +35,7 @@ mitigation steps, and escalation procedures for each identified failure mode.
 ```
 
 **Expected response:**
+
 ```json
 {
   "failure_modes": [
@@ -66,11 +68,7 @@ mitigation steps, and escalation procedures for each identified failure mode.
         "symptoms": ["OOM kills", "slow GC"],
         "alert_expression": "container_memory_usage_bytes / container_spec_memory_limit_bytes > 0.9"
       },
-      "mitigation": [
-        "Set memory limits",
-        "Profile memory usage",
-        "Add memory leak detection"
-      ],
+      "mitigation": ["Set memory limits", "Profile memory usage", "Add memory leak detection"],
       "escalation": "Page if > 90% for 5 minutes"
     }
   ],
@@ -89,11 +87,11 @@ mitigation steps, and escalation procedures for each identified failure mode.
 
 ### Known failure modes
 
-| Error | Cause | Recovery |
-|-------|-------|----------|
-| `INSUFFICIENT_CONTEXT` | Not enough information to analyze | Use generic failure modes for service type |
-| `ANALYSIS_TIMEOUT` | Analysis taking too long | Return partial results with confidence indicators |
-| `UNKNOWN_ARCHITECTURE` | Can't determine service architecture | Use conservative (comprehensive) failure modes |
+| Error                  | Cause                                | Recovery                                          |
+| ---------------------- | ------------------------------------ | ------------------------------------------------- |
+| `INSUFFICIENT_CONTEXT` | Not enough information to analyze    | Use generic failure modes for service type        |
+| `ANALYSIS_TIMEOUT`     | Analysis taking too long             | Return partial results with confidence indicators |
+| `UNKNOWN_ARCHITECTURE` | Can't determine service architecture | Use conservative (comprehensive) failure modes    |
 
 ### Recovery strategies
 
@@ -119,18 +117,18 @@ mitigation steps, and escalation procedures for each identified failure mode.
 
 ## Performance Characteristics
 
-| Metric | Target | Measurement |
-|--------|--------|-------------|
-| Analysis latency | < 15s | For deep analysis |
-| Memory usage | < 200MB | Peak during analysis |
+| Metric           | Target  | Measurement          |
+| ---------------- | ------- | -------------------- |
+| Analysis latency | < 15s   | For deep analysis    |
+| Memory usage     | < 200MB | Peak during analysis |
 
 ## Configuration
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `FAILURE_MODE_CATEGORIES` | `dependency,resource,application,network` | Categories to analyze |
-| `RISK_THRESHOLD` | `5.0` | Minimum risk score to include in report |
-| `MAX_FAILURE_MODES` | `20` | Maximum failure modes to generate |
+| Variable                  | Default                                   | Description                             |
+| ------------------------- | ----------------------------------------- | --------------------------------------- |
+| `FAILURE_MODE_CATEGORIES` | `dependency,resource,application,network` | Categories to analyze                   |
+| `RISK_THRESHOLD`          | `5.0`                                     | Minimum risk score to include in report |
+| `MAX_FAILURE_MODES`       | `20`                                      | Maximum failure modes to generate       |
 
 ## Testing
 
@@ -147,8 +145,8 @@ describe('runbook.analyze.failure_modes', () => {
       depth: 'deep',
     });
 
-    const dbFailures = result.failure_modes.filter(fm =>
-      fm.category === 'dependency' && fm.name.includes('Database')
+    const dbFailures = result.failure_modes.filter(
+      (fm) => fm.category === 'dependency' && fm.name.includes('Database'),
     );
     expect(dbFailures.length).toBeGreaterThan(0);
   });
@@ -167,3 +165,4 @@ describe('runbook.analyze.failure_modes', () => {
     expect(result.risk_score).toBeGreaterThan(0);
   });
 });
+```

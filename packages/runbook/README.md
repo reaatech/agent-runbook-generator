@@ -31,14 +31,22 @@ import {
   generateRunbookArtifacts,
   exportRunbook,
   validateCompleteness,
-} from "@reaatech/agent-runbook-runbook";
+} from '@reaatech/agent-runbook-runbook';
 
 const { runbook, sections } = await generateRunbookArtifacts({
-  path: "/path/to/repo",
-  sections: ["alerts", "dashboards", "failure-modes", "rollback", "incident-response", "health-checks", "service-map"],
+  path: '/path/to/repo',
+  sections: [
+    'alerts',
+    'dashboards',
+    'failure-modes',
+    'rollback',
+    'incident-response',
+    'health-checks',
+    'service-map',
+  ],
 });
 
-const markdown = exportRunbook(runbook, "markdown");
+const markdown = exportRunbook(runbook, 'markdown');
 
 const result = validateCompleteness(runbook);
 // { score: 0.92, missingSections: [], suggestions: [...] }
@@ -48,39 +56,39 @@ const result = validateCompleteness(runbook);
 
 ### Runbook Builder
 
-| Function | Signature |
-|----------|-----------|
-| `buildRunbook` | `(analysisContext: AnalysisContext) => Runbook` |
-| `generateTOC` | `(sections: RunbookSection[]) => TocEntry[]` |
-| `validateCompleteness` | `(runbook: Runbook) => CompletenessResult` |
+| Function               | Signature                                       |
+| ---------------------- | ----------------------------------------------- |
+| `buildRunbook`         | `(analysisContext: AnalysisContext) => Runbook` |
+| `generateTOC`          | `(sections: RunbookSection[]) => TocEntry[]`    |
+| `validateCompleteness` | `(runbook: Runbook) => CompletenessResult`      |
 
 ### Formatter
 
-| Function | Signature |
-|----------|-----------|
-| `exportRunbook` | `(runbook: Runbook, format: ExportFormat) => string` |
-| `formatAsMarkdown` | `(runbook: Runbook) => string` |
-| `formatAsHTML` | `(runbook: Runbook) => string` |
-| `formatAsPDF` | `(runbook: Runbook) => string` |
+| Function           | Signature                                            |
+| ------------------ | ---------------------------------------------------- |
+| `exportRunbook`    | `(runbook: Runbook, format: ExportFormat) => string` |
+| `formatAsMarkdown` | `(runbook: Runbook) => string`                       |
+| `formatAsHTML`     | `(runbook: Runbook) => string`                       |
+| `formatAsPDF`      | `(runbook: Runbook) => string`                       |
 
 ### Templates
 
-| Function | Signature |
-|----------|-----------|
-| `getTemplateById` | `(id: string) => RunbookSectionTemplate \| undefined` |
-| `getAllTemplates` | `() => RunbookSectionTemplate[]` |
-| `applyTemplate` | `(template: RunbookSectionTemplate, context: AnalysisContext) => RunbookSection` |
+| Function          | Signature                                                                        |
+| ----------------- | -------------------------------------------------------------------------------- |
+| `getTemplateById` | `(id: string) => RunbookSectionTemplate \| undefined`                            |
+| `getAllTemplates` | `() => RunbookSectionTemplate[]`                                                 |
+| `applyTemplate`   | `(template: RunbookSectionTemplate, context: AnalysisContext) => RunbookSection` |
 
 ### Pipeline
 
-| Function | Signature |
-|----------|-----------|
+| Function                   | Signature                                                                         |
+| -------------------------- | --------------------------------------------------------------------------------- |
 | `generateRunbookArtifacts` | `(options: PipelineOptions) => Promise<{ runbook: Runbook; sections: string[] }>` |
-| `parseRunbookDocument` | `(content: string, format: ExportFormat) => Runbook` |
-| `parseMarkdownRunbook` | `(content: string) => Runbook` |
-| `validateRunbookAccuracy` | `(runbook: Runbook, context: AnalysisContext) => AccuracyResult` |
-| `validateRunbookLinks` | `(runbook: Runbook) => LinkValidationResult` |
-| `createCiValidationResult` | `(runbook: Runbook, thresholds: ValidationThresholds) => ValidationResult` |
+| `parseRunbookDocument`     | `(content: string, format: ExportFormat) => Runbook`                              |
+| `parseMarkdownRunbook`     | `(content: string) => Runbook`                                                    |
+| `validateRunbookAccuracy`  | `(runbook: Runbook, context: AnalysisContext) => AccuracyResult`                  |
+| `validateRunbookLinks`     | `(runbook: Runbook) => LinkValidationResult`                                      |
+| `createCiValidationResult` | `(runbook: Runbook, thresholds: ValidationThresholds) => ValidationResult`        |
 
 ## Related Packages
 

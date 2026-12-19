@@ -26,9 +26,13 @@ pnpm add @reaatech/agent-runbook-failure-modes
 ## Quick Start
 
 ```typescript
-import { identifyFailureModes, generateMitigations, getAllFailureModes } from "@reaatech/agent-runbook-failure-modes";
+import {
+  identifyFailureModes,
+  generateMitigations,
+  getAllFailureModes,
+} from '@reaatech/agent-runbook-failure-modes';
 
-const analysis = identifyFailureModes("/path/to/repo", analysisContext);
+const analysis = identifyFailureModes('/path/to/repo', analysisContext);
 // { failureModes: [...], singlePointsOfFailure: [...], riskScore: 6.5 }
 
 const plans = generateMitigations(analysis.failureModes, analysisContext);
@@ -41,29 +45,29 @@ const catalog = getAllFailureModes();
 
 ### Failure Identifier
 
-| Function | Signature |
-|----------|-----------|
-| `identifyFailureModes` | `(repoPath: string, context: AnalysisContext) => FailureAnalysis` |
-| `getCommonFailureModes` | `(serviceType: string) => FailureMode[]` |
+| Function                | Signature                                                         |
+| ----------------------- | ----------------------------------------------------------------- |
+| `identifyFailureModes`  | `(repoPath: string, context: AnalysisContext) => FailureAnalysis` |
+| `getCommonFailureModes` | `(serviceType: string) => FailureMode[]`                          |
 
 ### Failure Catalog
 
-| Function | Signature |
-|----------|-----------|
-| `getFailureModesByCategory` | `(category: string) => FailureMode[]` |
-| `getAllFailureModes` | `() => FailureMode[]` |
-| `findFailureMode` | `(name: string) => FailureMode \| undefined` |
-| `getDetectionStrategies` | `(failureMode: FailureMode) => string[]` |
-| `getMitigationStrategies` | `(failureMode: FailureMode) => string[]` |
+| Function                    | Signature                                    |
+| --------------------------- | -------------------------------------------- |
+| `getFailureModesByCategory` | `(category: string) => FailureMode[]`        |
+| `getAllFailureModes`        | `() => FailureMode[]`                        |
+| `findFailureMode`           | `(name: string) => FailureMode \| undefined` |
+| `getDetectionStrategies`    | `(failureMode: FailureMode) => string[]`     |
+| `getMitigationStrategies`   | `(failureMode: FailureMode) => string[]`     |
 
 ### Mitigation Generator
 
-| Function | Signature |
-|----------|-----------|
-| `generateMitigations` | `(failureModes: FailureMode[], context: AnalysisContext) => MitigationPlan[]` |
-| `suggestCircuitBreakerConfig` | `(serviceName: string) => { threshold: number; timeout: number; resetTimeout: number }` |
-| `suggestRetryConfig` | `(serviceName: string) => { maxRetries: number; baseDelay: number; maxDelay: number; factor: number }` |
-| `suggestTimeoutConfig` | `(serviceName: string) => { connect: number; request: number; idle: number }` |
+| Function                      | Signature                                                                                              |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `generateMitigations`         | `(failureModes: FailureMode[], context: AnalysisContext) => MitigationPlan[]`                          |
+| `suggestCircuitBreakerConfig` | `(serviceName: string) => { threshold: number; timeout: number; resetTimeout: number }`                |
+| `suggestRetryConfig`          | `(serviceName: string) => { maxRetries: number; baseDelay: number; maxDelay: number; factor: number }` |
+| `suggestTimeoutConfig`        | `(serviceName: string) => { connect: number; request: number; idle: number }`                          |
 
 ## Related Packages
 

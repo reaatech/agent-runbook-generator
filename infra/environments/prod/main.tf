@@ -24,7 +24,7 @@ provider "aws" {
 module "ecs" {
   source = "../../modules/aws-ecs"
 
-  service_name            = var.service_name
+  service_name           = var.service_name
   image_url              = var.image_url
   region                 = var.aws_region
   cpu                    = 512
@@ -38,11 +38,13 @@ module "ecs" {
   enable_health_check    = true
   log_retention_days     = 90
   create_lb              = true
+  log_kms_key_arn        = var.log_kms_key_arn
+  certificate_arn        = var.certificate_arn
 
   environment_variables = {
-    NODE_ENV        = "production"
-    LOG_LEVEL       = "warn"
-    LLM_PROVIDER    = var.llm_provider
+    NODE_ENV                    = "production"
+    LOG_LEVEL                   = "warn"
+    LLM_PROVIDER                = var.llm_provider
     OTEL_EXPORTER_OTLP_ENDPOINT = var.otel_endpoint
   }
 

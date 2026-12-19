@@ -182,7 +182,6 @@ export class AnalysisAgent {
     const response = await client.messages.create({
       model,
       max_tokens: this.config.maxTokens || 4096,
-      temperature: this.config.temperature || 0.1,
       system: systemPrompt,
       messages: [{ role: 'user', content: userPrompt }],
     });

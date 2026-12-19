@@ -25,37 +25,41 @@ pnpm add @reaatech/agent-runbook-service-map
 ## Quick Start
 
 ```typescript
-import { analyzeDependencies, generateServiceMap, exportGraph } from "@reaatech/agent-runbook-service-map";
+import {
+  analyzeDependencies,
+  generateServiceMap,
+  exportGraph,
+} from '@reaatech/agent-runbook-service-map';
 
-const deps = analyzeDependencies("/path/to/repo", analysisContext);
+const deps = analyzeDependencies('/path/to/repo', analysisContext);
 
-const map = generateServiceMap(deps, "my-service", analysisContext);
+const map = generateServiceMap(deps, 'my-service', analysisContext);
 
-console.log(exportGraph(map, { format: "mermaid" }));
-console.log(exportGraph(map, { format: "dot" }));
+console.log(exportGraph(map, { format: 'mermaid' }));
+console.log(exportGraph(map, { format: 'dot' }));
 ```
 
 ## API Reference
 
 ### Dependency Analyzer
 
-| Function | Signature |
-|----------|-----------|
-| `analyzeDependencies` | `(repoPath: string, context: AnalysisContext) => ServiceDependency[]` |
+| Function                  | Signature                                                                     |
+| ------------------------- | ----------------------------------------------------------------------------- |
+| `analyzeDependencies`     | `(repoPath: string, context: AnalysisContext) => ServiceDependency[]`         |
 | `generateDependencyGraph` | `(dependencies: ServiceDependency[], serviceName: string) => DependencyGraph` |
-| `generateMermaidDiagram` | `(graph: DependencyGraph) => string` |
+| `generateMermaidDiagram`  | `(graph: DependencyGraph) => string`                                          |
 
 ### Graph Generator
 
-| Function | Signature |
-|----------|-----------|
-| `generateServiceMap` | `(dependencies: ServiceDependency[], serviceName: string, context: AnalysisContext) => DependencyGraph` |
-| `exportToMermaid` | `(graph: DependencyGraph) => string` |
-| `exportToDot` | `(graph: DependencyGraph) => string` |
-| `exportToJson` | `(graph: DependencyGraph) => string` |
-| `exportToYaml` | `(graph: DependencyGraph) => string` |
-| `exportGraph` | `(graph: DependencyGraph, options: GraphExportOptions) => string` |
-| `generateServiceMapSummary` | `(graph: DependencyGraph) => string` |
+| Function                    | Signature                                                                                               |
+| --------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `generateServiceMap`        | `(dependencies: ServiceDependency[], serviceName: string, context: AnalysisContext) => DependencyGraph` |
+| `exportToMermaid`           | `(graph: DependencyGraph) => string`                                                                    |
+| `exportToDot`               | `(graph: DependencyGraph) => string`                                                                    |
+| `exportToJson`              | `(graph: DependencyGraph) => string`                                                                    |
+| `exportToYaml`              | `(graph: DependencyGraph) => string`                                                                    |
+| `exportGraph`               | `(graph: DependencyGraph, options: GraphExportOptions) => string`                                       |
+| `generateServiceMapSummary` | `(graph: DependencyGraph) => string`                                                                    |
 
 **`GraphExportOptions`**: `{ format: "mermaid" | "dot" | "json" | "yaml"; includeMetadata?: boolean }`
 

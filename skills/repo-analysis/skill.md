@@ -12,10 +12,10 @@ analysis forms the foundation for all subsequent runbook generation.
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `runbook.analyze.repository` | `{ path: string, depth?: number, include_patterns?: string[], exclude_patterns?: string[] }` | `{ service_type, language, framework, structure, config_files, entry_points }` | 30 RPM |
-| `runbook.analyze.dependencies` | `{ path: string, include_dev?: boolean }` | `{ direct_deps, transitive_deps, dependency_graph, external_services }` | 30 RPM |
+| Tool                           | Input Schema                                                                                 | Output                                                                         | Rate Limit |
+| ------------------------------ | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ---------- |
+| `runbook.analyze.repository`   | `{ path: string, depth?: number, include_patterns?: string[], exclude_patterns?: string[] }` | `{ service_type, language, framework, structure, config_files, entry_points }` | 30 RPM     |
+| `runbook.analyze.dependencies` | `{ path: string, include_dev?: boolean }`                                                    | `{ direct_deps, transitive_deps, dependency_graph, external_services }`        | 30 RPM     |
 
 ## Usage Examples
 
@@ -24,6 +24,7 @@ analysis forms the foundation for all subsequent runbook generation.
 **User intent:** "Analyze this Node.js service repository"
 
 **Tool call:**
+
 ```json
 {
   "path": "/path/to/my-service",
@@ -32,6 +33,7 @@ analysis forms the foundation for all subsequent runbook generation.
 ```
 
 **Expected response:**
+
 ```json
 {
   "service_type": "web-api",
@@ -42,15 +44,14 @@ analysis forms the foundation for all subsequent runbook generation.
     "main_directories": ["src/routes", "src/middleware", "src/services"],
     "config_files": ["package.json", ".env.example", "Dockerfile"]
   },
-  "entry_points": [
-    { "file": "src/index.ts", "type": "http_server", "port": 3000 }
-  ]
+  "entry_points": [{ "file": "src/index.ts", "type": "http_server", "port": 3000 }]
 }
 ```
 
 ### Example 2: Dependency mapping
 
 **Tool call:**
+
 ```json
 {
   "path": "/path/to/my-service",
@@ -59,6 +60,7 @@ analysis forms the foundation for all subsequent runbook generation.
 ```
 
 **Expected response:**
+
 ```json
 {
   "direct_deps": [
@@ -77,13 +79,13 @@ analysis forms the foundation for all subsequent runbook generation.
 
 ### Known failure modes
 
-| Error | Cause | Recovery |
-|-------|-------|----------|
-| `REPO_NOT_FOUND` | Path doesn't exist or can't be accessed | Return detailed error with path validation tips |
-| `UNSUPPORTED_LANGUAGE` | No analyzer plugin for detected language | Use generic file-based analysis, log warning |
-| `PERMISSION_DENIED` | Can't read directory or files | Suggest permission fixes |
-| `SYMLINK_CYCLE` | Infinite symlink loop detected | Break cycle, continue with remaining files |
-| `LARGE_REPOSITORY` | Too many files to analyze efficiently | Use sampling, analyze key directories only |
+| Error                  | Cause                                    | Recovery                                        |
+| ---------------------- | ---------------------------------------- | ----------------------------------------------- |
+| `REPO_NOT_FOUND`       | Path doesn't exist or can't be accessed  | Return detailed error with path validation tips |
+| `UNSUPPORTED_LANGUAGE` | No analyzer plugin for detected language | Use generic file-based analysis, log warning    |
+| `PERMISSION_DENIED`    | Can't read directory or files            | Suggest permission fixes                        |
+| `SYMLINK_CYCLE`        | Infinite symlink loop detected           | Break cycle, continue with remaining files      |
+| `LARGE_REPOSITORY`     | Too many files to analyze efficiently    | Use sampling, analyze key directories only      |
 
 ### Recovery strategies
 
@@ -120,27 +122,28 @@ analysis forms the foundation for all subsequent runbook generation.
 ### Secret Detection
 
 If secrets are detected during analysis:
+
 1. Flag them in the output (don't include the actual secret)
 2. Suggest remediation (move to environment variables, use secret manager)
 3. Never include secrets in generated runbooks
 
 ## Performance Characteristics
 
-| Metric | Target | Measurement |
-|--------|--------|-------------|
-| Analysis latency (small repo) | < 5s | < 100 files |
-| Analysis latency (medium repo) | < 30s | < 1000 files |
-| Analysis latency (large repo) | < 120s | < 10000 files |
-| Memory usage | < 500MB | Peak during analysis |
+| Metric                         | Target  | Measurement          |
+| ------------------------------ | ------- | -------------------- |
+| Analysis latency (small repo)  | < 5s    | < 100 files          |
+| Analysis latency (medium repo) | < 30s   | < 1000 files         |
+| Analysis latency (large repo)  | < 120s  | < 10000 files        |
+| Memory usage                   | < 500MB | Peak during analysis |
 
 ## Configuration
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `MAX_FILES_ANALYZED` | `10000` | Maximum files to analyze before sampling |
-| `ANALYSIS_DEPTH` | `5` | Maximum directory depth to analyze |
-| `EXCLUDE_PATTERNS` | `node_modules,.git,dist,build` | Patterns to exclude from analysis |
-| `ANALYZER_TIMEOUT_MS` | `60000` | Timeout for analysis operations |
+| Variable              | Default                        | Description                              |
+| --------------------- | ------------------------------ | ---------------------------------------- |
+| `MAX_FILES_ANALYZED`  | `10000`                        | Maximum files to analyze before sampling |
+| `ANALYSIS_DEPTH`      | `5`                            | Maximum directory depth to analyze       |
+| `EXCLUDE_PATTERNS`    | `node_modules,.git,dist,build` | Patterns to exclude from analysis        |
+| `ANALYZER_TIMEOUT_MS` | `60000`                        | Timeout for analysis operations          |
 
 ## Testing
 
@@ -207,3 +210,4 @@ describe('Repository analysis integration', () => {
     expect(result).toBeDefined();
   });
 });
+```

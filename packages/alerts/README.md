@@ -26,13 +26,17 @@ pnpm add @reaatech/agent-runbook-alerts
 ## Quick Start
 
 ```typescript
-import { extractAlerts, generateAlerts, calculateSloThresholds } from "@reaatech/agent-runbook-alerts";
+import {
+  extractAlerts,
+  generateAlerts,
+  calculateSloThresholds,
+} from '@reaatech/agent-runbook-alerts';
 
-const existing = extractAlerts("/path/to/repo");
+const existing = extractAlerts('/path/to/repo');
 
 const alerts = generateAlerts(analysisContext, {
   sloTargets: { availability: 99.9, latencyP99: 500 },
-  platform: "prometheus",
+  platform: 'prometheus',
 });
 
 const thresholds = calculateSloThresholds({
@@ -45,27 +49,27 @@ const thresholds = calculateSloThresholds({
 
 ### Alert Extractor
 
-| Function | Signature |
-|----------|-----------|
-| `extractAlerts` | `(repoPath: string) => ExtractedAlerts` |
+| Function                | Signature                                                                                                |
+| ----------------------- | -------------------------------------------------------------------------------------------------------- |
+| `extractAlerts`         | `(repoPath: string) => ExtractedAlerts`                                                                  |
 | `generateDefaultAlerts` | `(serviceName: string, hasDatabase: boolean, hasCache: boolean, hasQueue: boolean) => AlertDefinition[]` |
 
 ### Alert Generator
 
-| Function | Signature |
-|----------|-----------|
-| `generateAlerts` | `(context: AnalysisContext, config?: AlertGenerationConfig) => AlertDefinition[]` |
+| Function                  | Signature                                                                                    |
+| ------------------------- | -------------------------------------------------------------------------------------------- |
+| `generateAlerts`          | `(context: AnalysisContext, config?: AlertGenerationConfig) => AlertDefinition[]`            |
 | `formatAlertsForPlatform` | `(alerts: AlertDefinition[], platform: 'prometheus' \| 'datadog' \| 'cloudwatch') => string` |
 
 ### Threshold Calculator
 
-| Function | Signature |
-|----------|-----------|
-| `calculateSloThresholds` | `(sloTargets: SLOTargets) => ThresholdRecommendation[]` |
-| `calculateResourceThresholds` | `() => ThresholdRecommendation[]` |
+| Function                      | Signature                                               |
+| ----------------------------- | ------------------------------------------------------- |
+| `calculateSloThresholds`      | `(sloTargets: SLOTargets) => ThresholdRecommendation[]` |
+| `calculateResourceThresholds` | `() => ThresholdRecommendation[]`                       |
 | `calculateBurnRateThresholds` | `(sloTargets: SLOTargets) => ThresholdRecommendation[]` |
-| `getDefaultThresholds` | `() => ThresholdConfig[]` |
-| `calculateDynamicThreshold` | `(values: number[], multiplier?: number) => number` |
+| `getDefaultThresholds`        | `() => ThresholdConfig[]`                               |
+| `calculateDynamicThreshold`   | `(values: number[], multiplier?: number) => number`     |
 
 ## Related Packages
 

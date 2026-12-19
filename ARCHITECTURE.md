@@ -93,31 +93,37 @@ packages/
 ## Design Principles
 
 ### 1. Three-Layer Architecture
+
 - **runbook.analyze.*** — Atomic analysis operations for repository scanning
 - **runbook.generate.*** — Orchestrated generation for complete runbooks
 - **runbook.validate.*** — CI-style validation gates for runbook quality
 
 ### 2. Package-Module Alignment
+
 - Each `src/` module is its own independently publishable package
 - Packages depend on `@reaatech/agent-runbook` (core) for types and utilities
 - The CLI package (`agent-runbook-cli`) serves as the facade, re-exporting all public APIs
 
 ### 3. Provider-Agnostic
+
 - Any LLM provider can be used for analysis and generation (Claude, GPT-4, Gemini)
 - Unified interface via `@reaatech/agent-runbook-agent`
 - Provider-specific optimizations encapsulated in `ProviderAdapter`
 
 ### 4. Repository-Agnostic
+
 - Supports any codebase structure (Node.js, Python, Go, Java, etc.)
 - Extensible analyzer via `@reaatech/agent-runbook-analyzer`
 - Works with local directories or remote repositories
 
 ### 5. No PII in Output
+
 - Never include secrets, API keys, or PII in generated runbooks
 - Automatic redaction via `@reaatech/agent-runbook` utilities
 - Safe for sharing and version control
 
 ### 6. CI-Native Design
+
 - Exit codes suitable for automation
 - Validation gates for CI/CD pipelines
 - Reproducible generation for consistency
@@ -444,25 +450,25 @@ The MCP server (`@reaatech/agent-runbook-mcp`) exposes 16 tools across three lay
 
 Every runbook generation generates OpenTelemetry spans:
 
-| Span | Attributes |
-|------|------------|
-| `runbook.generate` | service_name, repo_path, sections |
-| `repository.scan` | language, file_count, config_files |
-| `code.analyze` | entry_points, endpoints, external_services |
-| `agent.analyze` | provider, model, tokens |
-| `section.generate` | section_type, duration_ms |
-| `runbook.validate` | completeness_score, accuracy_score |
+| Span               | Attributes                                 |
+| ------------------ | ------------------------------------------ |
+| `runbook.generate` | service_name, repo_path, sections          |
+| `repository.scan`  | language, file_count, config_files         |
+| `code.analyze`     | entry_points, endpoints, external_services |
+| `agent.analyze`    | provider, model, tokens                    |
+| `section.generate` | section_type, duration_ms                  |
+| `runbook.validate` | completeness_score, accuracy_score         |
 
 ### Metrics
 
-| Metric | Type | Labels | Description |
-|--------|------|--------|-------------|
-| `runbook_generation_total` | Counter | `status` | Total generation runs |
-| `runbook_section_generated_total` | Counter | `section_type` | Sections generated |
-| `agent_api_calls_total` | Counter | `provider`, `status` | LLM agent API calls |
-| `analysis_duration_ms` | Histogram | `component` | Analysis duration |
-| `agent_cost_total` | Counter | `provider` | Agent cost tracking |
-| `runbook_completeness_score` | Gauge | `service` | Completeness score |
+| Metric                            | Type      | Labels               | Description           |
+| --------------------------------- | --------- | -------------------- | --------------------- |
+| `runbook_generation_total`        | Counter   | `status`             | Total generation runs |
+| `runbook_section_generated_total` | Counter   | `section_type`       | Sections generated    |
+| `agent_api_calls_total`           | Counter   | `provider`, `status` | LLM agent API calls   |
+| `analysis_duration_ms`            | Histogram | `component`          | Analysis duration     |
+| `agent_cost_total`                | Counter   | `provider`           | Agent cost tracking   |
+| `runbook_completeness_score`      | Gauge     | `service`            | Completeness score    |
 
 ### Logging
 
@@ -564,28 +570,28 @@ All logs are structured JSON with standard fields:
 
 ## Failure Modes
 
-| Failure | Detection | Recovery |
-|---------|-----------|----------|
-| Repository not found | Git clone error, path not found | Return detailed error, suggest fixes |
-| Unsupported language | No analyzer plugin found | Use generic analysis, log warning |
-| LLM API error | Non-2xx response | Retry with backoff, use fallback provider |
-| Timeout | Request exceeds timeout | Return partial results, log warning |
-| Invalid configuration | Schema validation error | Return validation errors, suggest fixes |
-| Memory exhaustion | OOM error | Process repository in chunks |
-| Rate limit exceeded | API rate limit response | Exponential backoff, queue requests |
+| Failure               | Detection                       | Recovery                                  |
+| --------------------- | ------------------------------- | ----------------------------------------- |
+| Repository not found  | Git clone error, path not found | Return detailed error, suggest fixes      |
+| Unsupported language  | No analyzer plugin found        | Use generic analysis, log warning         |
+| LLM API error         | Non-2xx response                | Retry with backoff, use fallback provider |
+| Timeout               | Request exceeds timeout         | Return partial results, log warning       |
+| Invalid configuration | Schema validation error         | Return validation errors, suggest fixes   |
+| Memory exhaustion     | OOM error                       | Process repository in chunks              |
+| Rate limit exceeded   | API rate limit response         | Exponential backoff, queue requests       |
 
 ---
 
 ## Toolchain
 
-| Tool | Purpose |
-|------|---------|
-| pnpm 10 | Package manager with workspace protocol |
-| turbo | Monorepo build orchestrator |
-| tsup | Per-package dual ESM/CJS build |
-| biome | Linting + formatting |
+| Tool       | Purpose                                   |
+| ---------- | ----------------------------------------- |
+| pnpm 10    | Package manager with workspace protocol   |
+| turbo      | Monorepo build orchestrator               |
+| tsup       | Per-package dual ESM/CJS build            |
+| biome      | Linting + formatting                      |
 | changesets | Version management + CHANGELOG generation |
-| vitest | Per-package testing |
+| vitest     | Per-package testing                       |
 
 ### Development Commands
 

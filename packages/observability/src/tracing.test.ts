@@ -20,11 +20,13 @@ vi.mock('@opentelemetry/api', () => ({
 }));
 
 vi.mock('@opentelemetry/sdk-trace-node', () => ({
-  NodeTracerProvider: vi.fn(() => ({
-    addSpanProcessor: vi.fn(),
-    register: vi.fn(),
-    shutdown: vi.fn().mockResolvedValue(undefined),
-  })),
+  NodeTracerProvider: vi.fn(function MockNodeTracerProvider() {
+    return {
+      addSpanProcessor: vi.fn(),
+      register: vi.fn(),
+      shutdown: vi.fn().mockResolvedValue(undefined),
+    };
+  }),
 }));
 
 vi.mock('@opentelemetry/sdk-trace-base', () => ({

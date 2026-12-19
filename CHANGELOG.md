@@ -3,6 +3,7 @@
 ## [1.0.0] - 2026-04-26
 
 ### Fixed (pre-release)
+
 - Fixed Docker healthcheck to not require package.json at runtime (inlined VERSION)
 - Fixed LLM API key resolution to check provider-specific env vars (ANTHROPIC_API_KEY, OPENAI_API_KEY, GOOGLE_API_KEY) before falling back to LLM_API_KEY
 - Separated MCPServer creation from transport start (createMCPServer no longer auto-starts)
@@ -20,9 +21,11 @@
 - Added subpath exports for all modules in package.json
 
 ### Changed
+
 - Upgraded ESLint from 8.57.1 to 9.x
 
 ### Added
+
 - Initial release of agent-runbook-generator
 - Three-layer MCP tool architecture (analyze, generate, validate)
 - CLI tool with commands: analyze, generate, validate, export, serve
@@ -43,6 +46,7 @@
 - Documentation: README.md, CLAUDE.md, AGENTS.md, ARCHITECTURE.md, WALKTHROUGH.md, CONTRIBUTING.md
 
 ### Architecture
+
 - Three-layer architecture:
   - Layer 1: runbook.analyze.* (Atomic Operations)
   - Layer 2: runbook.generate.* (Orchestrated Runs)
@@ -53,6 +57,7 @@
 - No PII in output guarantee
 
 ### MCP Tools
+
 - **Analysis Tools (Layer 1):**
   - runbook.analyze.repository
   - runbook.analyze.dependencies
@@ -74,6 +79,7 @@
   - runbook.validate.ci
 
 ### Technical Details
+
 - TypeScript with strict mode
 - ESM modules with NodeNext resolution
 - Vitest for testing with 80% coverage threshold

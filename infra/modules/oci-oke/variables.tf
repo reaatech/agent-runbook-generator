@@ -47,7 +47,7 @@ variable "node_shape_config" {
   description = "Configuration for node shape (memory and OCPUs)"
   type = object({
     memory_in_gbs = number
-    ocpus          = number
+    ocpus         = number
   })
   default = null
 }

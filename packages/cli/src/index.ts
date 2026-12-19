@@ -1,3 +1,5 @@
+import packageJson from '../package.json' with { type: 'json' };
+
 export type {
   AccuracyDiscrepancy,
   AccuracyResult,
@@ -175,4 +177,4 @@ export async function generateRunbook(options: GenerateRunbookOptions): Promise<
 
 export const formatRunbook = exportRunbook;
 
-export const VERSION = '1.0.0';
+export const VERSION = packageJson.version;
