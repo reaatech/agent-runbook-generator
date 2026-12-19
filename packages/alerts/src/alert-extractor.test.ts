@@ -1,3 +1,6 @@
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { extractAlerts, generateDefaultAlerts } from '@reaatech/agent-runbook-alerts';
 import { describe, expect, it } from 'vitest';
 
@@ -13,10 +16,15 @@ describe('extractAlerts', () => {
   });
 
   it('returns empty arrays for a directory with no alert configs', () => {
-    const result = extractAlerts('/tmp');
-    expect(result.alerts).toEqual([]);
-    expect(result.sloAlerts).toEqual([]);
-    expect(result.resourceAlerts).toEqual([]);
+    const temporary = mkdtempSync(join(tmpdir(), 'runbook-empty-alerts-'));
+    try {
+      const result = extractAlerts(temporary);
+      expect(result.alerts).toEqual([]);
+      expect(result.sloAlerts).toEqual([]);
+      expect(result.resourceAlerts).toEqual([]);
+    } finally {
+      rmSync(temporary, { recursive: true, force: true });
+    }
   });
 });
 

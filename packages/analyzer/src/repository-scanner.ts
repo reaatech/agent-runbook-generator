@@ -138,7 +138,7 @@ export async function scanRepository(
   ig.add([...DEFAULT_IGNORE_PATTERNS, ...excludePatterns]);
 
   // Get all files
-  const allFiles = listFiles(repoPath, true);
+  const allFiles = listFiles(repoPath, true, { maxFiles });
   const filteredFiles = allFiles
     .filter((f) => {
       const relativePath = path.relative(repoPath, f);

@@ -1,2 +1,16 @@
 packages:
-  - 'packages/*'
+  - "packages/*"
+
+allowBuilds:
+  "@biomejs/biome": true
+  esbuild: true
+  protobufjs: true
+
+supportedArchitectures:
+  os:
+    - linux
+    - darwin
+    - win32
+  cpu:
+    - x64
+    - arm64

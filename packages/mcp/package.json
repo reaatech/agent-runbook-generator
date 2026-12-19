@@ -37,7 +37,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@reaatech/agent-runbook": "workspace:*",
     "@reaatech/agent-runbook-agent": "workspace:*",
     "@reaatech/agent-runbook-alerts": "workspace:*",
@@ -51,9 +51,12 @@
     "@reaatech/agent-runbook-service-map": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "^26.2.0",
-    "tsup": "^8.4.0",
-    "typescript": "^6.0.3",
-    "vitest": "^3.1.1"
+    "@types/node": "^26.6.12",
+    "tsup": "^9.0.0",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.18.0"
   }
 }

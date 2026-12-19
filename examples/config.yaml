@@ -10,7 +10,7 @@ generation:
   # LLM provider configuration
   provider: claude-opus
   model: claude-opus-4-5-20260506
-  
+
   # Sections to generate
   sections:
     - alerts
@@ -20,18 +20,18 @@ generation:
     - incident-response
     - health-checks
     - service-map
-  
+
   # Alert configuration
   alerts:
     slo_targets:
       availability: 99.9
       latency_p99: 500
-    
+
   # Dashboard configuration
   dashboards:
     platform: grafana
     refresh_interval: 30s
-  
+
   # Output configuration
   output:
     format: markdown

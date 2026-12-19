@@ -76,12 +76,12 @@ variable "environment_variables" {
 
 variable "secrets" {
   description = "Map of secrets (name => {name, key_vault_secret_id})"
-  type        = map(object({
-    name                  = string
-    key_vault_secret_id   = string
+  type = map(object({
+    name                = string
+    key_vault_secret_id = string
   }))
-  default     = {}
-  sensitive   = true
+  default   = {}
+  sensitive = true
 }
 
 variable "tags" {

@@ -38,15 +38,15 @@ resource "oci_containerengine_cluster" "main" {
     )
   }
 
-  type = var.cluster_type
+  type   = var.cluster_type
   vcn_id = var.vcn_id
 }
 
 resource "oci_containerengine_node_pool" "main" {
   count = var.create_cluster ? 1 : 0
 
-  cluster_id       = oci_containerengine_cluster.main[0].id
-  compartment_id   = var.compartment_id
+  cluster_id         = oci_containerengine_cluster.main[0].id
+  compartment_id     = var.compartment_id
   kubernetes_version = var.kubernetes_version
   node_config_details {
     placement_configs {
@@ -61,7 +61,7 @@ resource "oci_containerengine_node_pool" "main" {
     for_each = var.node_shape_config != null ? [var.node_shape_config] : []
     content {
       memory_in_gbs = node_shape_config.value.memory_in_gbs
-      ocpus          = node_shape_config.value.ocpus
+      ocpus         = node_shape_config.value.ocpus
     }
   }
 
@@ -96,35 +96,35 @@ resource "oci_containerengine_node_pool" "main" {
 resource "oci_core_subnet" "endpoint_subnet" {
   count = var.create_cluster ? 1 : 0
 
-  cidr_block     = var.endpoint_subnet_cidr
-  compartment_id = var.compartment_id
-  display_name   = "${var.cluster_name}-endpoint-subnet"
-  vcn_id         = var.vcn_id
-  dns_label      = "endpoint"
-  route_table_id = var.vcn_route_table_id
+  cidr_block        = var.endpoint_subnet_cidr
+  compartment_id    = var.compartment_id
+  display_name      = "${var.cluster_name}-endpoint-subnet"
+  vcn_id            = var.vcn_id
+  dns_label         = "endpoint"
+  route_table_id    = var.vcn_route_table_id
   security_list_ids = [var.vcn_security_list_id]
 }
 
 resource "oci_core_subnet" "lb_subnet" {
   count = var.create_cluster ? 1 : 0
 
-  cidr_block     = var.lb_subnet_cidr
-  compartment_id = var.compartment_id
-  display_name   = "${var.cluster_name}-lb-subnet"
-  vcn_id         = var.vcn_id
-  dns_label      = "lb"
-  route_table_id = var.vcn_route_table_id
+  cidr_block        = var.lb_subnet_cidr
+  compartment_id    = var.compartment_id
+  display_name      = "${var.cluster_name}-lb-subnet"
+  vcn_id            = var.vcn_id
+  dns_label         = "lb"
+  route_table_id    = var.vcn_route_table_id
   security_list_ids = [var.vcn_security_list_id]
 }
 
 resource "oci_core_subnet" "node_subnet" {
   count = var.create_cluster ? 1 : 0
 
-  cidr_block     = var.node_subnet_cidr
-  compartment_id = var.compartment_id
-  display_name   = "${var.cluster_name}-node-subnet"
-  vcn_id         = var.vcn_id
-  dns_label      = "nodes"
-  route_table_id = var.vcn_route_table_id
+  cidr_block        = var.node_subnet_cidr
+  compartment_id    = var.compartment_id
+  display_name      = "${var.cluster_name}-node-subnet"
+  vcn_id            = var.vcn_id
+  dns_label         = "nodes"
+  route_table_id    = var.vcn_route_table_id
   security_list_ids = [var.vcn_security_list_id]
 }

@@ -12,15 +12,16 @@ to the service's architecture and team structure.
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `runbook.generate.incident_workflow` | `{ service_context, team_config, severity_definitions? }` | `{ workflows, escalation_matrix, communication_templates }` | 30 RPM |
+| Tool                                 | Input Schema                                              | Output                                                      | Rate Limit |
+| ------------------------------------ | --------------------------------------------------------- | ----------------------------------------------------------- | ---------- |
+| `runbook.generate.incident_workflow` | `{ service_context, team_config, severity_definitions? }` | `{ workflows, escalation_matrix, communication_templates }` | 30 RPM     |
 
 ## Usage Examples
 
 ### Example: Generate incident response workflow
 
 **Tool call:**
+
 ```json
 {
   "service_context": {
@@ -41,6 +42,7 @@ to the service's architecture and team structure.
 ```
 
 **Expected response:**
+
 ```json
 {
   "workflows": [
@@ -74,10 +76,10 @@ to the service's architecture and team structure.
 
 ## Error Handling
 
-| Error | Cause | Recovery |
-|-------|-------|----------|
-| `MISSING_TEAM_CONFIG` | No team configuration provided | Use default escalation paths |
-| `INVALID_SEVERITY` | Unknown severity level | Map to closest known severity |
+| Error                 | Cause                          | Recovery                      |
+| --------------------- | ------------------------------ | ----------------------------- |
+| `MISSING_TEAM_CONFIG` | No team configuration provided | Use default escalation paths  |
+| `INVALID_SEVERITY`    | Unknown severity level         | Map to closest known severity |
 
 ## Security Considerations
 
@@ -87,12 +89,12 @@ to the service's architecture and team structure.
 
 ## Configuration
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `DEFAULT_RESPONSE_TIME_SEV1` | `5` | Response time for Sev1 incidents (minutes) |
-| `DEFAULT_RESPONSE_TIME_SEV2` | `15` | Response time for Sev2 incidents (minutes) |
-| `UPDATE_INTERVAL_MINUTES` | `15` | Status update interval during incident |
-| `ESCALATION_LEVELS` | `3` | Number of escalation levels |
+| Variable                     | Default | Description                                |
+| ---------------------------- | ------- | ------------------------------------------ |
+| `DEFAULT_RESPONSE_TIME_SEV1` | `5`     | Response time for Sev1 incidents (minutes) |
+| `DEFAULT_RESPONSE_TIME_SEV2` | `15`    | Response time for Sev2 incidents (minutes) |
+| `UPDATE_INTERVAL_MINUTES`    | `15`    | Status update interval during incident     |
+| `ESCALATION_LEVELS`          | `3`     | Number of escalation levels                |
 
 ## Testing
 
@@ -108,3 +110,4 @@ describe('runbook.generate.incident_workflow', () => {
     expect(result.escalation_matrix.length).toBeGreaterThan(0);
   });
 });
+```

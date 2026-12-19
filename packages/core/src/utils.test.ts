@@ -104,6 +104,36 @@ describe('listFiles', () => {
     expect(files.length).toBeGreaterThan(0);
     expect(files.some((f) => f.includes(path.sep))).toBe(true);
   });
+
+  it('skips generated and dependency directories during recursive scans', () => {
+    const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'runbook-list-files-'));
+    try {
+      fs.mkdirSync(path.join(temporary, 'node_modules', 'package'), { recursive: true });
+      fs.mkdirSync(path.join(temporary, 'src'));
+      fs.writeFileSync(path.join(temporary, 'node_modules', 'package', 'index.js'), '');
+      fs.writeFileSync(path.join(temporary, 'src', 'index.ts'), '');
+
+      const files = listFiles(temporary, true);
+      expect(files).toEqual([path.join(temporary, 'src', 'index.ts')]);
+    } finally {
+      fs.rmSync(temporary, { recursive: true, force: true });
+    }
+  });
+
+  it('honors file and depth limits', () => {
+    const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'runbook-list-limits-'));
+    try {
+      fs.mkdirSync(path.join(temporary, 'one', 'two'), { recursive: true });
+      fs.writeFileSync(path.join(temporary, 'one', 'first.txt'), '');
+      fs.writeFileSync(path.join(temporary, 'one', 'second.txt'), '');
+      fs.writeFileSync(path.join(temporary, 'one', 'two', 'deep.txt'), '');
+
+      expect(listFiles(temporary, true, { maxFiles: 1 })).toHaveLength(1);
+      expect(listFiles(temporary, true, { maxDepth: 1 })).toHaveLength(2);
+    } finally {
+      fs.rmSync(temporary, { recursive: true, force: true });
+    }
+  });
 });
 
 describe('generateId', () => {

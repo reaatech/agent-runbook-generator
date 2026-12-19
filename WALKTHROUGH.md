@@ -125,7 +125,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Generate runbook
         run: npx agent-runbook-generator generate . --output runbook.md
 
@@ -156,3 +156,4 @@ LLM_API_KEY=sk-ant-...
 LLM_MODEL=claude-opus-4-5-20260506
 LOG_LEVEL=info
 OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
+```

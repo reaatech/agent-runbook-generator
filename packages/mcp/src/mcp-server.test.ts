@@ -4,19 +4,23 @@ import { describe, expect, it, vi } from 'vitest';
 vi.mock('@modelcontextprotocol/sdk/server/index.js', () => {
   const handlers: Record<string, (...args: unknown[]) => unknown> = {};
   return {
-    Server: vi.fn().mockImplementation(() => ({
-      setRequestHandler: vi.fn((schema, handler) => {
-        handlers[schema?.name ?? 'unknown'] = handler;
-      }),
-      connect: vi.fn().mockResolvedValue(undefined),
-      close: vi.fn().mockResolvedValue(undefined),
-      _handlers: handlers,
-    })),
+    Server: vi.fn(function MockServer() {
+      return {
+        setRequestHandler: vi.fn((schema, handler) => {
+          handlers[schema?.name ?? 'unknown'] = handler;
+        }),
+        connect: vi.fn().mockResolvedValue(undefined),
+        close: vi.fn().mockResolvedValue(undefined),
+        _handlers: handlers,
+      };
+    }),
   };
 });
 
 vi.mock('@modelcontextprotocol/sdk/server/stdio.js', () => ({
-  StdioServerTransport: vi.fn().mockImplementation(() => ({})),
+  StdioServerTransport: vi.fn(function MockStdioServerTransport() {
+    return {};
+  }),
 }));
 
 vi.mock('@modelcontextprotocol/sdk/types.js', () => ({

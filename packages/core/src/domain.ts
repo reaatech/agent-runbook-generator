@@ -7,14 +7,7 @@ export type ServiceType = 'web-api' | 'worker' | 'lambda' | 'function' | 'unknow
 
 /** Programming language detection */
 export type ProgrammingLanguage =
-  | 'typescript'
-  | 'javascript'
-  | 'python'
-  | 'go'
-  | 'java'
-  | 'ruby'
-  | 'rust'
-  | 'unknown';
+  'typescript' | 'javascript' | 'python' | 'go' | 'java' | 'ruby' | 'rust' | 'unknown';
 
 /** Framework detection */
 export type Framework =
@@ -34,23 +27,11 @@ export type Framework =
 
 /** Deployment platform */
 export type DeploymentPlatform =
-  | 'kubernetes'
-  | 'ecs'
-  | 'cloud-run'
-  | 'lambda'
-  | 'app-engine'
-  | 'heroku'
-  | 'vm'
-  | 'unknown';
+  'kubernetes' | 'ecs' | 'cloud-run' | 'lambda' | 'app-engine' | 'heroku' | 'vm' | 'unknown';
 
 /** Monitoring platform */
 export type MonitoringPlatform =
-  | 'prometheus'
-  | 'datadog'
-  | 'cloudwatch'
-  | 'grafana'
-  | 'new-relic'
-  | 'unknown';
+  'prometheus' | 'datadog' | 'cloudwatch' | 'grafana' | 'new-relic' | 'unknown';
 
 /** Alert severity levels */
 export type AlertSeverity = 'critical' | 'warning' | 'info';
@@ -404,14 +385,7 @@ export interface IncidentWorkflow {
  * Incident severity
  */
 export type IncidentSeverity =
-  | 'sev1'
-  | 'sev2'
-  | 'sev3'
-  | 'sev4'
-  | 'critical'
-  | 'high'
-  | 'medium'
-  | 'low';
+  'sev1' | 'sev2' | 'sev3' | 'sev4' | 'critical' | 'high' | 'medium' | 'low';
 
 /**
  * Workflow step

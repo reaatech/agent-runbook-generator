@@ -19,7 +19,8 @@ We will acknowledge your report within 48 hours and aim to provide a fix within 
 
 | Version | Supported |
 | ------- | --------- |
-| 1.x     | Yes       |
+| 0.2.x   | Yes       |
+| 0.1.x   | No        |
 
 ## Security Features
 

@@ -2,11 +2,7 @@
  * Logger - Structured JSON logging using pino
  */
 
-import { createRequire } from 'node:module';
-import type { Logger as PinoLogger } from 'pino';
-
-const require = createRequire(import.meta.url);
-const pino = require('pino');
+import pino, { type Logger as PinoLogger } from 'pino';
 
 export interface LoggerConfig {
   level: string;

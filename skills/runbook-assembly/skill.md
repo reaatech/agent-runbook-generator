@@ -13,16 +13,17 @@ formats (Markdown, HTML, PDF).
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `runbook.generate.full` | `{ analysis_context, config? }` | `{ runbook, sections, toc }` | 10 RPM |
-| `runbook.validate.completeness` | `{ runbook, required_sections? }` | `{ score, missing_sections, suggestions }` | 30 RPM |
+| Tool                            | Input Schema                      | Output                                     | Rate Limit |
+| ------------------------------- | --------------------------------- | ------------------------------------------ | ---------- |
+| `runbook.generate.full`         | `{ analysis_context, config? }`   | `{ runbook, sections, toc }`               | 10 RPM     |
+| `runbook.validate.completeness` | `{ runbook, required_sections? }` | `{ score, missing_sections, suggestions }` | 30 RPM     |
 
 ## Usage Examples
 
 ### Example 1: Generate complete runbook
 
 **Tool call:**
+
 ```json
 {
   "analysis_context": {
@@ -45,6 +46,7 @@ formats (Markdown, HTML, PDF).
 ```
 
 **Expected response:**
+
 ```json
 {
   "runbook": {
@@ -87,6 +89,7 @@ formats (Markdown, HTML, PDF).
 ### Example 2: Validate runbook completeness
 
 **Tool call:**
+
 ```json
 {
   "runbook": { /* runbook object */ },
@@ -95,6 +98,7 @@ formats (Markdown, HTML, PDF).
 ```
 
 **Expected response:**
+
 ```json
 {
   "score": 0.85,
@@ -117,12 +121,12 @@ formats (Markdown, HTML, PDF).
 
 ### Known failure modes
 
-| Error | Cause | Recovery |
-|-------|-------|----------|
-| `MISSING_SECTIONS` | Required sections not generated | Generate placeholder sections with TODO markers |
-| `INVALID_FORMAT` | Unsupported export format | Fall back to Markdown |
-| `TEMPLATE_NOT_FOUND` | Custom template not found | Use default template |
-| `CROSS_REF_ERROR` | Invalid cross-reference | Skip invalid references, log warning |
+| Error                | Cause                           | Recovery                                        |
+| -------------------- | ------------------------------- | ----------------------------------------------- |
+| `MISSING_SECTIONS`   | Required sections not generated | Generate placeholder sections with TODO markers |
+| `INVALID_FORMAT`     | Unsupported export format       | Fall back to Markdown                           |
+| `TEMPLATE_NOT_FOUND` | Custom template not found       | Use default template                            |
+| `CROSS_REF_ERROR`    | Invalid cross-reference         | Skip invalid references, log warning            |
 
 ### Recovery strategies
 
@@ -149,23 +153,23 @@ formats (Markdown, HTML, PDF).
 
 ## Performance Characteristics
 
-| Metric | Target | Measurement |
-|--------|--------|-------------|
-| Assembly latency | < 5s | For complete runbook |
-| Export latency (Markdown) | < 1s | Per runbook |
-| Export latency (HTML) | < 3s | Per runbook |
-| Export latency (PDF) | < 10s | Per runbook |
-| Memory usage | < 100MB | Peak during assembly |
+| Metric                    | Target  | Measurement          |
+| ------------------------- | ------- | -------------------- |
+| Assembly latency          | < 5s    | For complete runbook |
+| Export latency (Markdown) | < 1s    | Per runbook          |
+| Export latency (HTML)     | < 3s    | Per runbook          |
+| Export latency (PDF)      | < 10s   | Per runbook          |
+| Memory usage              | < 100MB | Peak during assembly |
 
 ## Configuration
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `DEFAULT_TEMPLATE` | `sre-standard` | Default runbook template |
-| `INCLUDE_TOC` | `true` | Include table of contents |
-| `INCLUDE_CROSS_REFS` | `true` | Include cross-references |
-| `MAX_SECTIONS` | `20` | Maximum sections to include |
-| `COMPLETENESS_THRESHOLD` | `0.8` | Minimum completeness score |
+| Variable                 | Default        | Description                 |
+| ------------------------ | -------------- | --------------------------- |
+| `DEFAULT_TEMPLATE`       | `sre-standard` | Default runbook template    |
+| `INCLUDE_TOC`            | `true`         | Include table of contents   |
+| `INCLUDE_CROSS_REFS`     | `true`         | Include cross-references    |
+| `MAX_SECTIONS`           | `20`           | Maximum sections to include |
+| `COMPLETENESS_THRESHOLD` | `0.8`          | Minimum completeness score  |
 
 ## Testing
 
@@ -201,7 +205,7 @@ describe('runbook.generate.full', () => {
       },
     });
 
-    const sectionIds = result.runbook.sections.map(s => s.id);
+    const sectionIds = result.runbook.sections.map((s) => s.id);
     expect(sectionIds).toContain('alerts');
     expect(sectionIds).toContain('dashboards');
     expect(sectionIds).toContain('rollback');
@@ -229,3 +233,4 @@ describe('runbook.validate.completeness', () => {
     expect(result.missing_sections).toContain('dashboards');
   });
 });
+```

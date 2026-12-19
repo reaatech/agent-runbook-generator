@@ -12,16 +12,17 @@ and impact analysis for failure scenarios.
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `runbook.analyze.dependencies` | `{ path: string, include_external?: boolean }` | `{ upstream, downstream, external_services, dependency_graph }` | 30 RPM |
-| `runbook.generate.service_map` | `{ analysis_context, format?: 'mermaid' \| 'dot' \| 'json' }` | `{ graph, nodes, edges, critical_paths }` | 30 RPM |
+| Tool                           | Input Schema                                                  | Output                                                          | Rate Limit |
+| ------------------------------ | ------------------------------------------------------------- | --------------------------------------------------------------- | ---------- |
+| `runbook.analyze.dependencies` | `{ path: string, include_external?: boolean }`                | `{ upstream, downstream, external_services, dependency_graph }` | 30 RPM     |
+| `runbook.generate.service_map` | `{ analysis_context, format?: 'mermaid' \| 'dot' \| 'json' }` | `{ graph, nodes, edges, critical_paths }`                       | 30 RPM     |
 
 ## Usage Examples
 
 ### Example: Generate service dependency map
 
 **Tool call:**
+
 ```json
 {
   "analysis_context": {
@@ -33,6 +34,7 @@ and impact analysis for failure scenarios.
 ```
 
 **Expected response:**
+
 ```json
 {
   "graph": "graph TD\n    A[my-service] --> B[postgresql]\n    A --> C[redis]\n    A --> D[auth-service]\n    D --> E[identity-provider]",
@@ -59,10 +61,10 @@ and impact analysis for failure scenarios.
 
 ## Error Handling
 
-| Error | Cause | Recovery |
-|-------|-------|----------|
-| `CANNOT_PARSE_DEPENDENCIES` | No dependency files found | Use runtime analysis if available |
-| `CIRCULAR_DEPENDENCY` | Circular dependency detected | Flag for review, continue analysis |
+| Error                       | Cause                        | Recovery                           |
+| --------------------------- | ---------------------------- | ---------------------------------- |
+| `CANNOT_PARSE_DEPENDENCIES` | No dependency files found    | Use runtime analysis if available  |
+| `CIRCULAR_DEPENDENCY`       | Circular dependency detected | Flag for review, continue analysis |
 
 ## Security Considerations
 
@@ -72,11 +74,11 @@ and impact analysis for failure scenarios.
 
 ## Configuration
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `INCLUDE_DEV_DEPS` | `false` | Include development dependencies |
-| `MAX_DEPTH` | `5` | Maximum dependency depth to analyze |
-| `CRITICAL_THRESHOLD` | `3` | Hop count for critical path detection |
+| Variable             | Default | Description                           |
+| -------------------- | ------- | ------------------------------------- |
+| `INCLUDE_DEV_DEPS`   | `false` | Include development dependencies      |
+| `MAX_DEPTH`          | `5`     | Maximum dependency depth to analyze   |
+| `CRITICAL_THRESHOLD` | `3`     | Hop count for critical path detection |
 
 ## Testing
 
@@ -96,3 +98,4 @@ describe('runbook.generate.service_map', () => {
     expect(result.edges.length).toBeGreaterThan(0);
   });
 });
+```

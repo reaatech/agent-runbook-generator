@@ -1,4 +1,5 @@
 ---
+
 agent_id: "agent-runbook-generator"
 display_name: "Agent Runbook Generator"
 version: "0.1.0"
@@ -54,14 +55,14 @@ agent-runbook-generator/
 
 ### Root tooling
 
-| Tool | Purpose |
-|------|---------|
-| pnpm 10 | Package manager with workspace protocol |
-| turbo | Monorepo build orchestrator |
-| tsup | Per-package dual ESM/CJS build |
-| biome | Linting + formatting |
-| changesets | Version management + CHANGELOG generation |
-| vitest | Per-package testing |
+| Tool         | Purpose                                   |
+| ------------ | ----------------------------------------- |
+| pnpm 12.30.1 | Package manager with workspace protocol   |
+| turbo        | Monorepo build orchestrator               |
+| tsup         | Per-package dual ESM/CJS build            |
+| biome        | Linting + formatting                      |
+| changesets   | Version management + CHANGELOG generation |
+| vitest       | Per-package testing                       |
 
 ---
 
@@ -119,44 +120,44 @@ Layer 3: runbook.validate.* (CI Gates)
 
 The MCP server (`@reaatech/agent-runbook-mcp`) exposes tools in three layers, each with different characteristics:
 
-| Layer | Prefix | Purpose | Rate Limit | Timeout |
-|-------|--------|---------|------------|---------|
-| 1 | `runbook.analyze.*` | Atomic analysis operations | 30 RPM | 60s |
-| 2 | `runbook.generate.*` | Orchestrated generation | 10 RPM | 300s |
-| 3 | `runbook.validate.*` | CI-style validation | 30 RPM | 60s |
+| Layer | Prefix               | Purpose                    | Rate Limit | Timeout |
+| ----- | -------------------- | -------------------------- | ---------- | ------- |
+| 1     | `runbook.analyze.*`  | Atomic analysis operations | 30 RPM     | 60s     |
+| 2     | `runbook.generate.*` | Orchestrated generation    | 10 RPM     | 300s    |
+| 3     | `runbook.validate.*` | CI-style validation        | 30 RPM     | 60s     |
 
 ### Tool Categories
 
 #### Analysis Tools (Layer 1)
 
-| Tool | Description | Input | Output |
-|------|-------------|-------|--------|
-| `runbook.analyze.repository` | Scan repository structure | `{ path, depth?, include_patterns?, exclude_patterns? }` | `{ service_type, language, framework, structure, config_files, entry_points }` |
-| `runbook.analyze.dependencies` | Map service dependencies | `{ path, include_dev? }` | `{ direct_deps, transitive_deps, dependency_graph, external_services }` |
-| `runbook.analyze.failure_modes` | Identify failure modes | `{ analysis_context, depth? }` | `{ failure_modes, single_points_of_failure, risk_score }` |
-| `runbook.analyze.alerts` | Extract alert definitions | `{ path, platform? }` | `{ alerts, slo_alerts, resource_alerts }` |
-| `runbook.analyze.health_checks` | Analyze health checks | `{ analysis_context }` | `{ existing_checks, recommended_checks, gaps }` |
+| Tool                            | Description               | Input                                                    | Output                                                                         |
+| ------------------------------- | ------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `runbook.analyze.repository`    | Scan repository structure | `{ path, depth?, include_patterns?, exclude_patterns? }` | `{ service_type, language, framework, structure, config_files, entry_points }` |
+| `runbook.analyze.dependencies`  | Map service dependencies  | `{ path, include_dev? }`                                 | `{ direct_deps, transitive_deps, dependency_graph, external_services }`        |
+| `runbook.analyze.failure_modes` | Identify failure modes    | `{ analysis_context, depth? }`                           | `{ failure_modes, single_points_of_failure, risk_score }`                      |
+| `runbook.analyze.alerts`        | Extract alert definitions | `{ path, platform? }`                                    | `{ alerts, slo_alerts, resource_alerts }`                                      |
+| `runbook.analyze.health_checks` | Analyze health checks     | `{ analysis_context }`                                   | `{ existing_checks, recommended_checks, gaps }`                                |
 
 #### Generation Tools (Layer 2)
 
-| Tool | Description | Input | Output |
-|------|-------------|-------|--------|
-| `runbook.generate.full` | Generate complete runbook | `{ analysis_context, config? }` | `{ runbook, sections, toc }` |
-| `runbook.generate.alerts` | Generate alert definitions | `{ analysis_context, slo_targets?, platform }` | `{ alert_definitions, recording_rules }` |
-| `runbook.generate.dashboard` | Generate dashboard config | `{ service_context, platform }` | `{ dashboard_config, panels, queries }` |
-| `runbook.generate.rollback` | Generate rollback procedures | `{ deployment_config, failure_scenarios? }` | `{ procedures, scripts, verification_steps }` |
-| `runbook.generate.incident_workflow` | Generate incident response | `{ service_context, team_config }` | `{ workflows, escalation_matrix, templates }` |
-| `runbook.generate.service_map` | Generate dependency graph | `{ analysis_context, format? }` | `{ graph, nodes, edges, critical_paths }` |
-| `runbook.generate.health_checks` | Generate health check definitions | `{ service_context, platform }` | `{ health_checks, liveness, readiness, startup }` |
+| Tool                                 | Description                       | Input                                          | Output                                            |
+| ------------------------------------ | --------------------------------- | ---------------------------------------------- | ------------------------------------------------- |
+| `runbook.generate.full`              | Generate complete runbook         | `{ analysis_context, config? }`                | `{ runbook, sections, toc }`                      |
+| `runbook.generate.alerts`            | Generate alert definitions        | `{ analysis_context, slo_targets?, platform }` | `{ alert_definitions, recording_rules }`          |
+| `runbook.generate.dashboard`         | Generate dashboard config         | `{ service_context, platform }`                | `{ dashboard_config, panels, queries }`           |
+| `runbook.generate.rollback`          | Generate rollback procedures      | `{ deployment_config, failure_scenarios? }`    | `{ procedures, scripts, verification_steps }`     |
+| `runbook.generate.incident_workflow` | Generate incident response        | `{ service_context, team_config }`             | `{ workflows, escalation_matrix, templates }`     |
+| `runbook.generate.service_map`       | Generate dependency graph         | `{ analysis_context, format? }`                | `{ graph, nodes, edges, critical_paths }`         |
+| `runbook.generate.health_checks`     | Generate health check definitions | `{ service_context, platform }`                | `{ health_checks, liveness, readiness, startup }` |
 
 #### Validation Tools (Layer 3)
 
-| Tool | Description | Input | Output |
-|------|-------------|-------|--------|
+| Tool                            | Description                | Input                             | Output                                     |
+| ------------------------------- | -------------------------- | --------------------------------- | ------------------------------------------ |
 | `runbook.validate.completeness` | Check runbook completeness | `{ runbook, required_sections? }` | `{ score, missing_sections, suggestions }` |
-| `runbook.validate.accuracy` | Validate runbook accuracy | `{ runbook, analysis_context }` | `{ accuracy_score, discrepancies }` |
-| `runbook.validate.links` | Verify cross-references | `{ runbook }` | `{ valid_links, broken_links }` |
-| `runbook.validate.ci` | CI-style validation gate | `{ runbook, thresholds? }` | `{ passed, failures, warnings }` |
+| `runbook.validate.accuracy`     | Validate runbook accuracy  | `{ runbook, analysis_context }`   | `{ accuracy_score, discrepancies }`        |
+| `runbook.validate.links`        | Verify cross-references    | `{ runbook }`                     | `{ valid_links, broken_links }`            |
+| `runbook.validate.ci`           | CI-style validation gate   | `{ runbook, thresholds? }`        | `{ passed, failures, warnings }`           |
 
 ---
 
@@ -166,14 +167,14 @@ The MCP server (`@reaatech/agent-runbook-mcp`) exposes tools in three layers, ea
 
 The analyzer (`@reaatech/agent-runbook-analyzer`) detects service types based on file patterns:
 
-| Service Type | Detection Patterns |
-|-------------|-------------------|
-| Web API (Node.js) | `package.json` + `express`/`fastify`/`koa` dependency |
-| Web API (Python) | `requirements.txt`/`pyproject.toml` + `flask`/`django`/`fastapi` |
-| Web API (Go) | `go.mod` + `gin`/`echo`/`chi` dependency |
-| Worker/Queue | Background job libraries (bull, celery, sidekiq) |
-| Lambda/Function | Serverless framework configs, function handlers |
-| Unknown | No matching patterns found |
+| Service Type      | Detection Patterns                                               |
+| ----------------- | ---------------------------------------------------------------- |
+| Web API (Node.js) | `package.json` + `express`/`fastify`/`koa` dependency            |
+| Web API (Python)  | `requirements.txt`/`pyproject.toml` + `flask`/`django`/`fastapi` |
+| Web API (Go)      | `go.mod` + `gin`/`echo`/`chi` dependency                         |
+| Worker/Queue      | Background job libraries (bull, celery, sidekiq)                 |
+| Lambda/Function   | Serverless framework configs, function handlers                  |
+| Unknown           | No matching patterns found                                       |
 
 ### Configuration File Priority
 
@@ -188,13 +189,13 @@ When analyzing configurations, files are prioritized:
 
 Dependencies are categorized:
 
-| Category | Detection |
-|----------|-----------|
-| Database | `pg`, `mysql`, `mongodb`, `redis` packages |
-| Cache | `redis`, `memcached` packages |
-| Message Queue | `kafka`, `rabbitmq`, `sqs` packages |
-| External API | HTTP client packages + API endpoint patterns |
-| Storage | Cloud storage SDKs (S3, GCS, Azure Blob) |
+| Category      | Detection                                    |
+| ------------- | -------------------------------------------- |
+| Database      | `pg`, `mysql`, `mongodb`, `redis` packages   |
+| Cache         | `redis`, `memcached` packages                |
+| Message Queue | `kafka`, `rabbitmq`, `sqs` packages          |
+| External API  | HTTP client packages + API endpoint patterns |
+| Storage       | Cloud storage SDKs (S3, GCS, Azure Blob)     |
 
 ---
 
@@ -266,6 +267,7 @@ Dependencies are categorized:
 **Capability:** Scans a service repository to understand its structure, technology stack, configuration, and deployment patterns.
 
 **MCP Tools:**
+
 - `runbook.analyze.repository` — Analyze repository structure
 - `runbook.analyze.dependencies` — Map service dependencies
 
@@ -278,6 +280,7 @@ Dependencies are categorized:
 **Capability:** Extracts existing alerts and generates new alert definitions based on service patterns and SLO targets.
 
 **MCP Tools:**
+
 - `runbook.analyze.alerts` — Extract existing alert definitions
 - `runbook.generate.alerts` — Generate new alert definitions
 
@@ -290,6 +293,7 @@ Dependencies are categorized:
 **Capability:** Creates dashboard configurations for Grafana and CloudWatch.
 
 **MCP Tools:**
+
 - `runbook.generate.dashboard` — Generate dashboard configuration
 
 ### Skill: Failure Mode Analysis
@@ -301,6 +305,7 @@ Dependencies are categorized:
 **Capability:** Identifies potential failure points and generates detection and mitigation strategies.
 
 **MCP Tools:**
+
 - `runbook.analyze.failure_modes` — Identify failure modes
 
 ### Skill: Rollback Procedures
@@ -312,6 +317,7 @@ Dependencies are categorized:
 **Capability:** Generates step-by-step rollback procedures for deployment failures.
 
 **MCP Tools:**
+
 - `runbook.generate.rollback` — Generate rollback procedures
 
 ### Skill: Runbook Assembly
@@ -323,6 +329,7 @@ Dependencies are categorized:
 **Capability:** Combines all sections into a complete runbook with formatting and cross-references.
 
 **MCP Tools:**
+
 - `runbook.generate.full` — Generate complete runbook
 - `runbook.validate.completeness` — Validate runbook completeness
 
@@ -335,6 +342,7 @@ Dependencies are categorized:
 **Capability:** Generates incident response workflows and communication templates.
 
 **MCP Tools:**
+
 - `runbook.generate.incident_workflow` — Generate incident response procedures
 
 ### Skill: Service Mapping
@@ -346,6 +354,7 @@ Dependencies are categorized:
 **Capability:** Maps service dependencies and generates dependency graphs.
 
 **MCP Tools:**
+
 - `runbook.analyze.dependencies` — Analyze service dependencies
 - `runbook.generate.service_map` — Generate dependency graph
 
@@ -358,6 +367,7 @@ Dependencies are categorized:
 **Capability:** Generates health check definitions for Kubernetes and load balancers.
 
 **MCP Tools:**
+
 - `runbook.analyze.health_checks` — Analyze existing health checks
 - `runbook.generate.health_checks` — Generate health check definitions
 
@@ -367,70 +377,26 @@ Dependencies are categorized:
 
 ### GitHub Actions Integration
 
-The CI workflow uses pnpm + turbo:
-
-```yaml
-# .github/workflows/ci.yml
-name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: 'pnpm'
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-
-  code-quality:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: 'pnpm'
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm typecheck
-
-  test:
-    runs-on: ubuntu-latest
-    needs: [build, code-quality]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: 'pnpm'
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm test
-```
+The CI workflow uses pnpm 12.30.1 and Turbo with Node 22.18, 24, and 26. It enforces Biome lint/format, builds and typechecks all packages, tests packed ESM/CJS/types/CLI artifacts, runs tests and coverage, performs a strict pnpm audit and Trivy filesystem scan, and runs CodeQL on JavaScript/TypeScript and Actions.
 
 ### Release workflow
 
-The release is managed by changesets via `.github/workflows/release.yml`.
+Releases use Changesets and GitHub OIDC npm trusted publishing via `.github/workflows/release.yml`:
+
+1. Add a Changeset on an isolated fix branch and merge after CI passes.
+2. Dispatch `release.yml` from `main` to create the Version Packages PR.
+3. Review the version bumps and changelogs, wait for CI, and merge that PR.
+4. Dispatch `release.yml` again to publish with npm provenance.
+5. Verify npm, tags, GitHub releases, and the idempotent GitHub Packages mirror.
 
 ### Exit Codes
 
-| Code | Meaning |
-|------|---------|
-| 0 | Success — runbook generated and validated |
-| 1 | Error — generation failed |
-| 2 | Warning — runbook generated but validation warnings |
-| 3 | Fail — runbook validation failed (CI gate) |
+| Code | Meaning                                             |
+| ---- | --------------------------------------------------- |
+| 0    | Success — runbook generated and validated           |
+| 1    | Error — generation failed                           |
+| 2    | Warning — runbook generated but validation warnings |
+| 3    | Fail — runbook validation failed (CI gate)          |
 
 ---
 
@@ -453,6 +419,7 @@ pnpm changeset      # Create a changeset for versioning
 ### Secret Detection
 
 The generator automatically detects and redacts:
+
 - API keys and tokens
 - Database connection strings with passwords
 - Private keys and certificates

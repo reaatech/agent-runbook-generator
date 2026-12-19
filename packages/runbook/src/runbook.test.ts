@@ -71,6 +71,37 @@ describe('Runbook Formatter', () => {
       expect(result).toContain('Test Service Runbook');
       expect(result).toContain('Service overview');
     });
+
+    it('escapes untrusted content in titles, formatting, lists, and code', () => {
+      const runbook = {
+        ...makeRunbook([
+          makeSection(
+            'Overview',
+            '**<img src=x onerror=alert(1)>**\n- <svg onload=alert(2)>\n`<script>alert(3)</script>`',
+            1,
+          ),
+        ]),
+        title: '</title><script>alert(4)</script>',
+      };
+
+      const result = formatAsHTML(runbook);
+      expect(result).not.toContain('<script>alert');
+      expect(result).not.toContain('<img src=x');
+      expect(result).not.toContain('<svg onload=');
+      expect(result).toContain('&lt;/title&gt;&lt;script&gt;alert(4)&lt;/script&gt;');
+      expect(result).toContain('<strong>&lt;img src=x onerror=alert(1)&gt;</strong>');
+      expect(result).toContain('<code>&lt;script&gt;alert(3)&lt;/script&gt;</code>');
+    });
+
+    it('does not emit dangerous link schemes', () => {
+      const runbook = makeRunbook([
+        makeSection('Overview', '[bad](javascript:alert(1)) [good](https://example.com)', 1),
+      ]);
+
+      const result = formatAsHTML(runbook);
+      expect(result).toContain('<a href="#">bad</a>');
+      expect(result).toContain('<a href="https://example.com">good</a>');
+    });
   });
 
   describe('exportRunbook', () => {

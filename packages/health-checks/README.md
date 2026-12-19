@@ -25,36 +25,40 @@ pnpm add @reaatech/agent-runbook-health-checks
 ## Quick Start
 
 ```typescript
-import { identifyHealthChecks, generateHealthChecks, generateKubernetesProbeYaml } from "@reaatech/agent-runbook-health-checks";
+import {
+  identifyHealthChecks,
+  generateHealthChecks,
+  generateKubernetesProbeYaml,
+} from '@reaatech/agent-runbook-health-checks';
 
-const existing = identifyHealthChecks("/path/to/repo", analysisContext);
+const existing = identifyHealthChecks('/path/to/repo', analysisContext);
 
-const checks = generateHealthChecks("/path/to/repo", analysisContext, {
-  platform: "kubernetes",
-  serviceName: "my-api",
+const checks = generateHealthChecks('/path/to/repo', analysisContext, {
+  platform: 'kubernetes',
+  serviceName: 'my-api',
   port: 3000,
 });
 
-console.log(generateKubernetesProbeYaml(checks, "my-container", 3000));
+console.log(generateKubernetesProbeYaml(checks, 'my-container', 3000));
 ```
 
 ## API Reference
 
 ### Check Identifier
 
-| Function | Signature |
-|----------|-----------|
+| Function               | Signature                                                       |
+| ---------------------- | --------------------------------------------------------------- |
 | `identifyHealthChecks` | `(repoPath: string, context: AnalysisContext) => HealthCheck[]` |
-| `suggestHealthChecks` | `(serviceType: string) => HealthCheck[]` |
+| `suggestHealthChecks`  | `(serviceType: string) => HealthCheck[]`                        |
 
 ### Check Generator
 
-| Function | Signature |
-|----------|-----------|
-| `generateHealthChecks` | `(repoPath: string, context: AnalysisContext, config: HealthCheckConfig) => HealthCheck[]` |
-| `generateKubernetesProbeYaml` | `(checks: HealthCheck[], containerName?: string, port?: number) => string` |
-| `generateLoadBalancerConfig` | `(checks: HealthCheck[]) => string` |
-| `generateHealthCheckEndpoint` | `(checks: HealthCheck[], language: string) => string` |
+| Function                      | Signature                                                                                  |
+| ----------------------------- | ------------------------------------------------------------------------------------------ |
+| `generateHealthChecks`        | `(repoPath: string, context: AnalysisContext, config: HealthCheckConfig) => HealthCheck[]` |
+| `generateKubernetesProbeYaml` | `(checks: HealthCheck[], containerName?: string, port?: number) => string`                 |
+| `generateLoadBalancerConfig`  | `(checks: HealthCheck[]) => string`                                                        |
+| `generateHealthCheckEndpoint` | `(checks: HealthCheck[], language: string) => string`                                      |
 
 **`HealthCheckConfig`**: `{ platform: string; serviceName: string; port?: number; path?: string }`
 

@@ -108,35 +108,35 @@ agent-runbook-generator serve --port 3000
 Programmatic usage:
 
 ```typescript
-import { generateRunbook } from "@reaatech/agent-runbook-cli";
+import { generateRunbook } from '@reaatech/agent-runbook-cli';
 
 const runbook = await generateRunbook({
-  path: "/path/to/service-repo",
-  output: "runbook.md",
-  format: "markdown",
-  provider: "claude",
-  model: "claude-opus-4-5-20260506",
+  path: '/path/to/service-repo',
+  output: 'runbook.md',
+  format: 'markdown',
+  provider: 'claude',
+  model: 'claude-opus-4-5-20260506',
 });
 ```
 
 ## Packages
 
-| Package | Description |
-| ------- | ----------- |
-| [`@reaatech/agent-runbook`](./packages/core) | Core types, Zod schemas, and utilities |
-| [`@reaatech/agent-runbook-analyzer`](./packages/analyzer) | Repository scanning and code analysis |
-| [`@reaatech/agent-runbook-alerts`](./packages/alerts) | Alert extraction and generation |
-| [`@reaatech/agent-runbook-dashboards`](./packages/dashboards) | Dashboard configuration generation |
-| [`@reaatech/agent-runbook-failure-modes`](./packages/failure-modes) | Failure mode analysis |
-| [`@reaatech/agent-runbook-health-checks`](./packages/health-checks) | Health check generation |
-| [`@reaatech/agent-runbook-incident`](./packages/incident) | Incident response workflows |
-| [`@reaatech/agent-runbook-rollback`](./packages/rollback) | Rollback procedure generation |
-| [`@reaatech/agent-runbook-runbook`](./packages/runbook) | Runbook assembly, formatting, and pipeline |
-| [`@reaatech/agent-runbook-service-map`](./packages/service-map) | Service dependency mapping |
-| [`@reaatech/agent-runbook-agent`](./packages/agent) | AI agent layer (LLM provider abstraction) |
-| [`@reaatech/agent-runbook-mcp`](./packages/mcp) | MCP server (16 tools across 3 layers) |
-| [`@reaatech/agent-runbook-observability`](./packages/observability) | Logging, tracing, and metrics |
-| [`@reaatech/agent-runbook-cli`](./packages/cli) | CLI and orchestrator |
+| Package                                                             | Description                                |
+| ------------------------------------------------------------------- | ------------------------------------------ |
+| [`@reaatech/agent-runbook`](./packages/core)                        | Core types, Zod schemas, and utilities     |
+| [`@reaatech/agent-runbook-analyzer`](./packages/analyzer)           | Repository scanning and code analysis      |
+| [`@reaatech/agent-runbook-alerts`](./packages/alerts)               | Alert extraction and generation            |
+| [`@reaatech/agent-runbook-dashboards`](./packages/dashboards)       | Dashboard configuration generation         |
+| [`@reaatech/agent-runbook-failure-modes`](./packages/failure-modes) | Failure mode analysis                      |
+| [`@reaatech/agent-runbook-health-checks`](./packages/health-checks) | Health check generation                    |
+| [`@reaatech/agent-runbook-incident`](./packages/incident)           | Incident response workflows                |
+| [`@reaatech/agent-runbook-rollback`](./packages/rollback)           | Rollback procedure generation              |
+| [`@reaatech/agent-runbook-runbook`](./packages/runbook)             | Runbook assembly, formatting, and pipeline |
+| [`@reaatech/agent-runbook-service-map`](./packages/service-map)     | Service dependency mapping                 |
+| [`@reaatech/agent-runbook-agent`](./packages/agent)                 | AI agent layer (LLM provider abstraction)  |
+| [`@reaatech/agent-runbook-mcp`](./packages/mcp)                     | MCP server (16 tools across 3 layers)      |
+| [`@reaatech/agent-runbook-observability`](./packages/observability) | Logging, tracing, and metrics              |
+| [`@reaatech/agent-runbook-cli`](./packages/cli)                     | CLI and orchestrator                       |
 
 ## Documentation
 

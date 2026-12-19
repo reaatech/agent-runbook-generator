@@ -26,39 +26,43 @@ pnpm add @reaatech/agent-runbook-rollback
 ## Quick Start
 
 ```typescript
-import { analyzeDeployment, generateRollbackProcedures, generateVerificationSteps } from "@reaatech/agent-runbook-rollback";
+import {
+  analyzeDeployment,
+  generateRollbackProcedures,
+  generateVerificationSteps,
+} from '@reaatech/agent-runbook-rollback';
 
-const deployment = analyzeDeployment("/path/to/repo", analysisContext);
+const deployment = analyzeDeployment('/path/to/repo', analysisContext);
 
-const procedures = generateRollbackProcedures(analysisContext, "kubernetes");
+const procedures = generateRollbackProcedures(analysisContext, 'kubernetes');
 // { deploymentFailure: {...}, configurationError: {...}, ... }
 
-const verification = generateVerificationSteps(analysisContext, "kubernetes");
+const verification = generateVerificationSteps(analysisContext, 'kubernetes');
 ```
 
 ## API Reference
 
 ### Deployment Analyzer
 
-| Function | Signature |
-|----------|-----------|
-| `analyzeDeployment` | `(repoPath: string, context: AnalysisContext) => DeploymentAnalysis` |
-| `getRollbackCommands` | `(platform: DeploymentPlatform, serviceName: string) => string[]` |
+| Function              | Signature                                                            |
+| --------------------- | -------------------------------------------------------------------- |
+| `analyzeDeployment`   | `(repoPath: string, context: AnalysisContext) => DeploymentAnalysis` |
+| `getRollbackCommands` | `(platform: DeploymentPlatform, serviceName: string) => string[]`    |
 
 ### Rollback Generator
 
-| Function | Signature |
-|----------|-----------|
+| Function                     | Signature                                                                       |
+| ---------------------------- | ------------------------------------------------------------------------------- |
 | `generateRollbackProcedures` | `(context: AnalysisContext, platform: DeploymentPlatform) => RollbackScenarios` |
 
 **`RollbackScenarios`**: `{ deploymentFailure: RollbackProcedure; configurationError: RollbackProcedure; performanceDegradation: RollbackProcedure; dataCorruption: RollbackProcedure }`
 
 ### Verification Generator
 
-| Function | Signature |
-|----------|-----------|
-| `generateVerificationSteps` | `(context: AnalysisContext, platform: DeploymentPlatform) => VerificationPlan` |
-| `generateVerificationChecklist` | `(context: AnalysisContext, platform: DeploymentPlatform) => string[]` |
+| Function                        | Signature                                                                      |
+| ------------------------------- | ------------------------------------------------------------------------------ |
+| `generateVerificationSteps`     | `(context: AnalysisContext, platform: DeploymentPlatform) => VerificationPlan` |
+| `generateVerificationChecklist` | `(context: AnalysisContext, platform: DeploymentPlatform) => string[]`         |
 
 ## Related Packages
 

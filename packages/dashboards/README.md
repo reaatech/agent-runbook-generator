@@ -25,14 +25,14 @@ pnpm add @reaatech/agent-runbook-dashboards
 ## Quick Start
 
 ```typescript
-import { identifyMetrics, generateDashboard } from "@reaatech/agent-runbook-dashboards";
+import { identifyMetrics, generateDashboard } from '@reaatech/agent-runbook-dashboards';
 
-const metrics = identifyMetrics("/path/to/repo", analysisContext);
+const metrics = identifyMetrics('/path/to/repo', analysisContext);
 
 const dashboard = generateDashboard(analysisContext, {
-  platform: "grafana",
-  serviceName: "my-api",
-  refreshInterval: "30s",
+  platform: 'grafana',
+  serviceName: 'my-api',
+  refreshInterval: '30s',
 });
 ```
 
@@ -40,18 +40,18 @@ const dashboard = generateDashboard(analysisContext, {
 
 ### Metric Identifier
 
-| Function | Signature |
-|----------|-----------|
-| `identifyMetrics` | `(repoPath: string, context: AnalysisContext) => IdentifiedMetric[]` |
-| `suggestMetricsForService` | `(serviceType: string, serviceName: string) => IdentifiedMetric[]` |
+| Function                   | Signature                                                            |
+| -------------------------- | -------------------------------------------------------------------- |
+| `identifyMetrics`          | `(repoPath: string, context: AnalysisContext) => IdentifiedMetric[]` |
+| `suggestMetricsForService` | `(serviceType: string, serviceName: string) => IdentifiedMetric[]`   |
 
 ### Dashboard Generator
 
-| Function | Signature |
-|----------|-----------|
-| `generateDashboard` | `(context: AnalysisContext, config: DashboardGenerationConfig) => DashboardConfig` |
-| `formatDashboardForGrafana` | `(dashboard: DashboardConfig) => string` |
-| `formatDashboardForCloudWatch` | `(dashboard: DashboardConfig) => string` |
+| Function                       | Signature                                                                          |
+| ------------------------------ | ---------------------------------------------------------------------------------- |
+| `generateDashboard`            | `(context: AnalysisContext, config: DashboardGenerationConfig) => DashboardConfig` |
+| `formatDashboardForGrafana`    | `(dashboard: DashboardConfig) => string`                                           |
+| `formatDashboardForCloudWatch` | `(dashboard: DashboardConfig) => string`                                           |
 
 **`DashboardGenerationConfig`**: `{ platform: string; serviceName: string; refreshInterval?: string; timeRange?: string }`
 

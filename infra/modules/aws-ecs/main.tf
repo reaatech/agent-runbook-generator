@@ -8,7 +8,7 @@ resource "aws_ecs_task_definition" "this" {
   cpu                      = var.cpu
   memory                   = var.memory
   execution_role_arn       = var.ecs_execution_role_arn
-  task_role_arn           = var.ecs_task_role_arn
+  task_role_arn            = var.ecs_task_role_arn
 
   container_definitions = jsonencode([
     {
@@ -59,6 +59,7 @@ resource "aws_ecs_task_definition" "this" {
 resource "aws_cloudwatch_log_group" "this" {
   name              = "/ecs/${var.service_name}"
   retention_in_days = var.log_retention_days
+  kms_key_id        = var.log_kms_key_arn
   tags              = var.tags
 }
 
@@ -88,12 +89,13 @@ resource "aws_ecs_service" "this" {
 
 # Application Load Balancer
 resource "aws_lb" "this" {
-  count              = var.create_lb ? 1 : 0
-  name               = "${var.service_name}-lb"
-  internal           = false
-  load_balancer_type = "application"
-  security_groups    = var.security_group_ids
-  subnets            = var.subnet_ids
+  count                      = var.create_lb ? 1 : 0
+  name                       = "${var.service_name}-lb"
+  internal                   = true
+  load_balancer_type         = "application"
+  security_groups            = var.security_group_ids
+  subnets                    = var.subnet_ids
+  drop_invalid_header_fields = true
 
   tags = var.tags
 }
@@ -122,8 +124,10 @@ resource "aws_lb_target_group" "this" {
 resource "aws_lb_listener" "this" {
   count             = var.create_lb ? 1 : 0
   load_balancer_arn = aws_lb.this[0].arn
-  port              = 80
-  protocol          = "HTTP"
+  port              = 443
+  protocol          = "HTTPS"
+  ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-2021-06"
+  certificate_arn   = var.certificate_arn
 
   default_action {
     type             = "forward"

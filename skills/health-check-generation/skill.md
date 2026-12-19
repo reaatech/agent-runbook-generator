@@ -12,16 +12,17 @@ balancers, and monitoring systems. Includes liveness, readiness, and deep health
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `runbook.analyze.health_checks` | `{ analysis_context }` | `{ existing_checks, recommended_checks, gaps }` | 30 RPM |
-| `runbook.generate.health_checks` | `{ service_context, platform: string }` | `{ liveness, readiness, startup, deep_checks }` | 30 RPM |
+| Tool                             | Input Schema                            | Output                                          | Rate Limit |
+| -------------------------------- | --------------------------------------- | ----------------------------------------------- | ---------- |
+| `runbook.analyze.health_checks`  | `{ analysis_context }`                  | `{ existing_checks, recommended_checks, gaps }` | 30 RPM     |
+| `runbook.generate.health_checks` | `{ service_context, platform: string }` | `{ liveness, readiness, startup, deep_checks }` | 30 RPM     |
 
 ## Usage Examples
 
 ### Example: Generate health checks for Kubernetes
 
 **Tool call:**
+
 ```json
 {
   "service_context": {
@@ -36,6 +37,7 @@ balancers, and monitoring systems. Includes liveness, readiness, and deep health
 ```
 
 **Expected response:**
+
 ```json
 {
   "liveness": {
@@ -90,11 +92,11 @@ balancers, and monitoring systems. Includes liveness, readiness, and deep health
 
 ## Error Handling
 
-| Error | Cause | Recovery |
-|-------|-------|----------|
-| `UNSUPPORTED_PLATFORM` | Unknown deployment platform | Generate generic HTTP health checks |
-| `NO_PORT_DETECTED` | Service port not identified | Use default port 8080 |
-| `COMPLEX_ARCHITECTURE` | Can't determine health check requirements | Generate comprehensive checks |
+| Error                  | Cause                                     | Recovery                            |
+| ---------------------- | ----------------------------------------- | ----------------------------------- |
+| `UNSUPPORTED_PLATFORM` | Unknown deployment platform               | Generate generic HTTP health checks |
+| `NO_PORT_DETECTED`     | Service port not identified               | Use default port 8080               |
+| `COMPLEX_ARCHITECTURE` | Can't determine health check requirements | Generate comprehensive checks       |
 
 ## Security Considerations
 
@@ -105,12 +107,12 @@ balancers, and monitoring systems. Includes liveness, readiness, and deep health
 
 ## Configuration
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `DEFAULT_PORT` | `8080` | Default service port |
-| `LIVENESS_DELAY_S` | `15` | Initial delay for liveness probe |
-| `READINESS_DELAY_S` | `5` | Initial delay for readiness probe |
-| `HEALTH_PATH_PREFIX` | `/health` | Base path for health endpoints |
+| Variable             | Default   | Description                       |
+| -------------------- | --------- | --------------------------------- |
+| `DEFAULT_PORT`       | `8080`    | Default service port              |
+| `LIVENESS_DELAY_S`   | `15`      | Initial delay for liveness probe  |
+| `READINESS_DELAY_S`  | `5`       | Initial delay for readiness probe |
+| `HEALTH_PATH_PREFIX` | `/health` | Base path for health endpoints    |
 
 ## Testing
 
@@ -142,7 +144,7 @@ describe('runbook.generate.health_checks', () => {
     });
 
     expect(result.deep_checks.length).toBeGreaterThanOrEqual(2);
-    expect(result.deep_checks.some(c => c.name.includes('database'))).toBe(true);
+    expect(result.deep_checks.some((c) => c.name.includes('database'))).toBe(true);
   });
 
   it('should provide implementation code', async () => {
@@ -159,3 +161,4 @@ describe('runbook.generate.health_checks', () => {
     expect(result.implementation.express).toBeDefined();
   });
 });
+```

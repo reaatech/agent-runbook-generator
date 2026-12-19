@@ -26,18 +26,23 @@ pnpm add @reaatech/agent-runbook-analyzer
 ## Quick Start
 
 ```typescript
-import { scanRepository, mapDependencies, parseConfigs, analyzeCode } from "@reaatech/agent-runbook-analyzer";
+import {
+  scanRepository,
+  mapDependencies,
+  parseConfigs,
+  analyzeCode,
+} from '@reaatech/agent-runbook-analyzer';
 
-const analysis = await scanRepository("/path/to/repo");
+const analysis = await scanRepository('/path/to/repo');
 // { serviceType: "web-api", language: "typescript", framework: "express", ... }
 
-const deps = mapDependencies("/path/to/repo");
+const deps = mapDependencies('/path/to/repo');
 // { directDeps: [...], transitiveDeps: [...], externalServices: [...] }
 
-const configs = parseConfigs("/path/to/repo");
+const configs = parseConfigs('/path/to/repo');
 // { environmentVariables: [...], infrastructure: {...}, deployment: {...} }
 
-const code = analyzeCode("/path/to/repo", "typescript", "express");
+const code = analyzeCode('/path/to/repo', 'typescript', 'express');
 // { entryPoints: [...], apiEndpoints: [...], externalConnections: [...] }
 ```
 
@@ -45,31 +50,31 @@ const code = analyzeCode("/path/to/repo", "typescript", "express");
 
 ### Repository Scanner
 
-| Function | Signature |
-|----------|-----------|
-| `scanRepository` | `(repoPath: string, options?: ScanOptions) => Promise<RepositoryAnalysis>` |
-| `detectDeploymentPlatform` | `(files: string[], repoPath: string) => DeploymentPlatform` |
+| Function                   | Signature                                                                  |
+| -------------------------- | -------------------------------------------------------------------------- |
+| `scanRepository`           | `(repoPath: string, options?: ScanOptions) => Promise<RepositoryAnalysis>` |
+| `detectDeploymentPlatform` | `(files: string[], repoPath: string) => DeploymentPlatform`                |
 
 **`ScanOptions`**: `{ depth?: number; includePatterns?: string[]; excludePatterns?: string[]; maxFiles?: number }`
 
 ### Dependency Mapper
 
-| Function | Signature |
-|----------|-----------|
+| Function          | Signature                                                        |
+| ----------------- | ---------------------------------------------------------------- |
 | `mapDependencies` | `(repoPath: string, includeDev?: boolean) => DependencyAnalysis` |
 
 ### Config Parser
 
-| Function | Signature |
-|----------|-----------|
+| Function       | Signature                            |
+| -------------- | ------------------------------------ |
 | `parseConfigs` | `(repoPath: string) => ParsedConfig` |
 
 **`ParsedConfig`**: `{ environmentVariables: EnvironmentVariable[]; infrastructure: InfrastructureConfig; deployment: DeploymentConfig; monitoring: MonitoringConfig }`
 
 ### Code Analyzer
 
-| Function | Signature |
-|----------|-----------|
+| Function      | Signature                                                                                 |
+| ------------- | ----------------------------------------------------------------------------------------- |
 | `analyzeCode` | `(repoPath: string, language: ProgrammingLanguage, framework: Framework) => CodeAnalysis` |
 
 **`CodeAnalysis`**: `{ entryPoints: CodeEntryPoint[]; apiEndpoints: ApiEndpoint[]; externalConnections: ExternalConnection[]; backgroundJobs: BackgroundJob[] }`
