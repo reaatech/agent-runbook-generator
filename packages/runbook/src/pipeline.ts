@@ -18,6 +18,13 @@ import { identifyFailureModes } from '@reaatech/agent-runbook-failure-modes';
 import { generateHealthChecks } from '@reaatech/agent-runbook-health-checks';
 import { generateIncidentWorkflows } from '@reaatech/agent-runbook-incident';
 import { generateRollbackProcedures } from '@reaatech/agent-runbook-rollback';
+import {
+  type MarkdownHeadingMatch,
+  parseMarkdownHeading,
+  parseMarkdownLinks,
+  parseMarkdownMetadata,
+  toMarkdownAnchor,
+} from './markdown.js';
 
 export interface GeneratePipelineOptions {
   path: string;
@@ -29,11 +36,6 @@ export interface GeneratePipelineOptions {
 export interface GeneratedArtifacts {
   analysisContext: AnalysisContext;
   runbook: Runbook;
-}
-
-interface MarkdownHeading {
-  level: number;
-  title: string;
 }
 
 export async function generateRunbookArtifacts(
@@ -118,7 +120,7 @@ export function parseMarkdownRunbook(
   sourceHint?: string,
 ): Record<string, unknown> {
   const lines = markdown.split('\n');
-  const headings: MarkdownHeading[] = [];
+  const headings: MarkdownHeadingMatch[] = [];
   const topLevelSections: RunbookSection[] = [];
   let title = 'Service Runbook';
   let repository = sourceHint;
@@ -138,26 +140,18 @@ export function parseMarkdownRunbook(
   };
 
   for (const line of lines) {
-    const match = line.match(/^(#{1,3})\s+(.+)$/);
+    const match = parseMarkdownHeading(line, 3);
     if (!match) {
-      const repositoryMatch = line.match(/^\*\*Repository:\*\*\s+(.+)$/);
-      if (repositoryMatch) {
-        repository = repositoryMatch[1]?.trim();
-      }
-
-      const serviceMatch = line.match(/^\*\*Service:\*\*\s+(.+)$/);
-      if (serviceMatch) {
-        serviceName = serviceMatch[1]?.trim();
-      }
-
+      repository = parseMarkdownMetadata(line, 'Repository') ?? repository;
+      serviceName = parseMarkdownMetadata(line, 'Service') ?? serviceName;
       buffer.push(line);
       continue;
     }
 
     flushBuffer();
 
-    const level = match[1]?.length;
-    const headingTitle = match[2]?.trim();
+    const level = match.level;
+    const headingTitle = match.title;
     headings.push({ level, title: headingTitle });
 
     if (level === 1) {
@@ -260,16 +254,7 @@ export function validateRunbookLinks(runbook: Record<string, unknown>): LinkVali
   const headings = extractHeadingAnchors(markdown, runbook);
   const validLinks: LinkInfo[] = [];
   const brokenLinks: BrokenLinkInfo[] = [];
-  const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
-  let match: RegExpExecArray | null;
-
-  // biome-ignore lint/suspicious/noAssignInExpressions: suppressed for existing code
-  while ((match = linkRegex.exec(markdown)) !== null) {
-    // biome-ignore lint/style/noNonNullAssertion: suppressed for existing code
-    const label = match[1]!;
-    // biome-ignore lint/style/noNonNullAssertion: suppressed for existing code
-    const target = match[2]!;
-
+  for (const { label, target } of parseMarkdownLinks(markdown)) {
     if (target.startsWith('http://') || target.startsWith('https://')) {
       validLinks.push({ from: label, to: target, type: 'external' });
       continue;
@@ -386,27 +371,17 @@ function extractHeadingAnchors(markdown: string, runbook: Record<string, unknown
   const anchors = new Set<string>();
 
   for (const line of markdown.split('\n')) {
-    const match = line.match(/^#{1,6}\s+(.+)$/);
-    if (match) {
-      // biome-ignore lint/style/noNonNullAssertion: suppressed for existing code
-      anchors.add(toAnchor(match[1]!));
-    }
+    const match = parseMarkdownHeading(line);
+    if (match) anchors.add(toMarkdownAnchor(match.title));
   }
 
   if (Array.isArray(runbook.sections)) {
     for (const title of getRunbookSectionTitles(runbook)) {
-      anchors.add(toAnchor(title));
+      anchors.add(toMarkdownAnchor(title));
     }
   }
 
   return anchors;
-}
-
-function toAnchor(title: string): string {
-  return title
-    .toLowerCase()
-    .replace(/\s+/g, '-')
-    .replace(/[^a-z0-9-]/g, '');
 }
 
 function getExpectedSectionTitles(): string[] {

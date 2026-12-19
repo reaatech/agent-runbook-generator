@@ -293,6 +293,15 @@ describe('parseDuration', () => {
     expect(parseDuration('10')).toBe(10);
   });
 
+  it('parses compound durations', () => {
+    expect(parseDuration('1h30m500ms')).toBe(5400.5);
+  });
+
+  it('handles long malformed digit sequences without backtracking', () => {
+    expect(parseDuration(`${'9'.repeat(50_000)}x1s`)).toBe(1);
+    expect(parseDuration('9'.repeat(50_000))).toBe(Number.POSITIVE_INFINITY);
+  });
+
   it('returns 0 for invalid input', () => {
     expect(parseDuration('abc')).toBe(0);
   });
