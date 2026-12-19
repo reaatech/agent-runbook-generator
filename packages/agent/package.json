@@ -1,6 +1,6 @@
 {
   "name": "@reaatech/agent-runbook-agent",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "AI agent layer for agent-runbook-generator — LLM provider abstraction and prompt templates",
   "license": "MIT",
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",
