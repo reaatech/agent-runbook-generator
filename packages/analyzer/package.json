@@ -1,6 +1,6 @@
 {
   "name": "@reaatech/agent-runbook-analyzer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Repository analysis for agent-runbook-generator — scan, parse configs, analyze code, map dependencies",
   "license": "MIT",
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",
