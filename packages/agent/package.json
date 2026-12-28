@@ -37,10 +37,10 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.22.0",
+    "@anthropic-ai/sdk": "^1.25.0",
     "@google/generative-ai": "^0.24.1",
     "@reaatech/agent-runbook": "workspace:*",
-    "openai": "^7.79.0"
+    "openai": "^7.82.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
